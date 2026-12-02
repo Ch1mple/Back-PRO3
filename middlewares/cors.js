@@ -7,7 +7,7 @@ const ACCEPTED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:8081',
   'https://back-pro3.onrender.com',
-  'https://front-pro-3-mp4vo0n6n-ch1mples-projects-2f2961be.vercel.app'
+  'https://front-pro-3-hlq59p2xa-ch1mples-projects-2f2961be.vercel.app'
 ]
 
 export const corsMiddleware = ({ acceptedOrigins = ACCEPTED_ORIGINS } = {}) => cors({
