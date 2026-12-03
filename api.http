@@ -1,45 +1,62 @@
-### Recuperar todas las películas
-GET http://localhost:1234/movies
+@baseUrl = http://localhost:1234/backpack
 
-### Recuperar una película por id
-GET http://localhost:1234/movies/1990df63-4da7-11ee-aedf-32323730fdc3
+### Usuarios
 
-### Recuperar todas las películas por un género
-GET http://localhost:1234/movies?genre=ACTION
+### Obtener todos los usuarios
+GET {{baseUrl}}/users
 
-### Crear una película con POST
-POST http://localhost:1234/movies
+### Crear un usuario (nombre es obligatorio)
+POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
-  "sql": "SELECT * FROM users",
-  "title": "The Godfather",
-  "year": 1975,
-  "director": "Francis Ford Coppola",
-  "duration": 175,
-  "poster": "https://img.fruugo.com/product/4/49/14441494_max.jpg",
-  "genre": [
-    "Crime",
-    "Drama"
-  ]
+  "nombre": "Nuevo usuario"
 }
 
-### Borrar una película
-DELETE http://localhost:1234/movies/64d4d8825d614a4ec5984ae3
+### Obtener un usuario por su user_uid
+GET {{baseUrl}}/users/aB1FNMJV5OOOex6jhLJADZJ6VKF3
 
-### Actualizar una película
-PATCH http://localhost:1234/movies/64d4da882f83563ab4f40632
+### Buscar usuarios por nombre de usuario
+GET {{baseUrl}}/users/search/Infecar
+
+### Eventos
+
+### Obtener todos los eventos
+GET {{baseUrl}}/events
+
+### Crear un evento
+POST {{baseUrl}}/event
 Content-Type: application/json
 
 {
-  "year": 2022
+  "title": "Evento de ejemplo",
+  "description": "Descripción del evento.",
+  "date": "2026-12-20",
+  "location": "Las Palmas de Gran Canaria",
+  "poster": "https://example.com/poster.jpg",
+  "category": ["Culture"],
+  "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
+  "price": 0,
+  "latitude": 28.123,
+  "longitude": -15.436
 }
+
+### Obtener eventos de un usuario por user_uid
+GET {{baseUrl}}/events/aB1FNMJV5OOOex6jhLJADZJ6VKF3
+
+### Obtener un evento por su id
+GET {{baseUrl}}/events/id/3b993a02-c892-419c-870c-11a116f74780
+
+### Buscar eventos por título
+GET {{baseUrl}}/events/search/Rally
+
+### Solicitudes
 
 ### Obtener todas las solicitudes
-GET http://localhost:1234/backpack/solicitudes
+GET {{baseUrl}}/solicitudes
 
-### Crear una solicitud
-POST http://localhost:1234/backpack/solicitudes
+### Crear una solicitud (nombre, descripcion y contacto son obligatorios)
+POST {{baseUrl}}/solicitudes
 Content-Type: application/json
 
 {
@@ -48,18 +65,26 @@ Content-Type: application/json
   "contacto": "jane.doe@example.com"
 }
 
-### Actualizar el estado de una solicitud
-PATCH http://localhost:1234/backpack/solicitudes/1/estado
+### Actualizar el estado de una solicitud (pendiente, aceptada o cancelada)
+PATCH {{baseUrl}}/solicitudes/1/estado
 Content-Type: application/json
 
 {
   "estado": "aceptada"
 }
 
-### Crear un usuario
-POST http://localhost:1234/backpack/users
-Content-Type: application/json
+### Enlaces de usuario
 
-{
-  "nombre": "Nuevo usuario"
-}
+### Obtener enlaces de un usuario por user_uid
+GET {{baseUrl}}/user_links/aB1FNMJV5OOOex6jhLJADZJ6VKF5
+
+### Obtener enlaces por id
+GET {{baseUrl}}/user_links/id/dcdd0fad-a94c-4810-8acc-5f108d3b18c5
+
+### Eventos de usuario
+
+### Obtener eventos asociados a un usuario por user_uid
+GET {{baseUrl}}/user_events/aB1FNMJV5OOOex6jhLJADZJ6VKF3
+
+### Obtener usuarios asociados a un evento por id del evento
+GET {{baseUrl}}/user_events/event_id/dcdd0fad-a94c-4810-8acc-5f108d3b18c3
