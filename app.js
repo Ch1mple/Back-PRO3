@@ -27,7 +27,7 @@ const requestLogger = (req, res, next) => {
 const rejectionLogger = (err, req, res, next) => {
   const ip = req.ip || req.connection.remoteAddress
   console.error(`[${new Date().toISOString()}] ❌ Conexión rechazada - IP: ${ip} - Error: ${err.message}`)
-  res.status(err.status || 500).json({ error: err.message })
+  res.status(err.status || 500).json({ message: err.message, error: err.message })
 }
 
 export const createApp = ({ backpackModel }) => {

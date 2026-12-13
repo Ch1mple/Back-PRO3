@@ -91,6 +91,7 @@ export class BackpackModel {
     if (!row) return null
     const user = { ...row }
     delete user.uuid_firebase
+    delete user.password // nunca se expone en la API
     return Object.fromEntries(
       Object.entries(user).filter(([, value]) => value !== null)
     )
