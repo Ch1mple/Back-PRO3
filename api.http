@@ -24,6 +24,40 @@ GET {{baseUrl}}/users/search/Infecar
 ### Obtener todos los eventos
 GET {{baseUrl}}/events
 
+### Buscar eventos con filtros (todos los parámetros son opcionales y se pueden combinar)
+### from / to: fechas AAAA-MM-DD · lat, lng, radius (km) · municipality · category · free · maxPrice · q · sort (date|distance|price) · limit / offset
+### La respuesta es una lista; la cabecera X-Total-Count indica el total antes de paginar. Con lat y lng cada evento incluye distance_km.
+
+### Caso 1: visitante. "Del 1 al 5 de diciembre estaré en Maspalomas, ¿qué hay?" (radio de 15 km)
+GET {{baseUrl}}/events?lat=27.7565&lng=-15.573&radius=15&from=2027-12-01&to=2027-12-05&sort=distance
+
+### Eventos gratuitos de música cerca de Las Palmas de Gran Canaria, ordenados por distancia
+GET {{baseUrl}}/events?lat=28.1235&lng=-15.4363&radius=10&category=Music&free=true&sort=distance&limit=10
+
+### Eventos de uno o varios municipios en un mes
+GET {{baseUrl}}/events?municipality=Telde,Agüimes&from=2027-03-01&to=2027-03-31
+
+### Eventos baratos de deporte o naturaleza, de menor a mayor precio
+GET {{baseUrl}}/events?category=Sports,Nature&maxPrice=20&sort=price&limit=20
+
+### Búsqueda por texto con paginación
+GET {{baseUrl}}/events?q=jazz&limit=5&offset=0
+
+### Densidad: nº de eventos de cada día del rango, incluidos los días sin eventos (from y to obligatorios, máximo 400 días)
+### Cada día trae count y level: none (0), low (1-2), medium (3-4) o high (5 o más). Admite los mismos filtros que /events.
+### Caso 3: "quiero programar un concierto en Telde y no sé qué fecha es buena"
+GET {{baseUrl}}/events/density?from=2027-03-01&to=2027-03-31&municipality=Telde
+
+### Densidad de un tipo de evento cerca de un punto (p. ej. conciertos en 15 km a la redonda de Maspalomas)
+GET {{baseUrl}}/events/density?from=2027-07-01&to=2027-07-31&category=Music&lat=27.7565&lng=-15.573&radius=15
+
+### Densidad por municipio: devuelve los 21 municipios con su nº de eventos, de menos a más (order=desc invierte el orden)
+### Caso 3: "quiero programar un concierto pero no sé en qué municipio hay menos competencia"
+GET {{baseUrl}}/events/density/municipalities?from=2027-07-01&to=2027-07-31&category=Music
+
+### Catálogo de municipios (nombre y coordenadas)
+GET {{baseUrl}}/municipalities
+
 ### Crear un evento
 POST {{baseUrl}}/event
 Content-Type: application/json
@@ -34,11 +68,34 @@ Content-Type: application/json
   "date": "2026-12-20",
   "location": "Las Palmas de Gran Canaria",
   "poster": "https://example.com/poster.jpg",
-  "category": ["Culture"],
   "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
   "price": 0,
   "latitude": 28.123,
   "longitude": -15.436
+}
+
+### Editar un evento propio (requiere el user_uid del organizador)
+PATCH {{baseUrl}}/events/3b993a02-c892-419c-870c-11a116a9f780
+Content-Type: application/json
+
+{
+  "title": "Evento actualizado",
+  "description": "Descripción actualizada.",
+  "date": "2026-12-21",
+  "location": "Las Palmas de Gran Canaria",
+  "poster": "",
+  "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
+  "price": 0,
+  "latitude": 28.123,
+  "longitude": -15.436
+}
+
+### Borrar un evento propio (requiere el user_uid del organizador)
+DELETE {{baseUrl}}/events/3b993a02-c892-419c-870c-11a116a9f780
+Content-Type: application/json
+
+{
+  "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3"
 }
 
 ### Obtener eventos de un usuario por user_uid

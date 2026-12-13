@@ -1,0 +1,14 @@
+{
+  "name": "seed-tools",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas para generar datos de demostración e imágenes (no forman parte de la API).",
+  "scripts": {
+    "seed": "node generate-seed.mjs",
+    "posters": "node generate-posters.mjs"
+  },
+  "devDependencies": {
+    "@mdi/svg": "^7.4.47",
+    "sharp": "^0.33.5"
+  }
+}

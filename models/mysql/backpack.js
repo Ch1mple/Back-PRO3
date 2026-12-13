@@ -47,13 +47,21 @@ if (databaseUrl) {
 
 const connection = await mysql.createConnection({
   ...connectionConfig,
-  ssl: {
+  // DB_SSL=false permite usar una BBDD local sin TLS (solo para desarrollo)
+  ssl: process.env.DB_SSL === 'false' ? undefined : {
     minVersion: 'TLSv1.2',
     rejectUnauthorized: true
   }
 })
 
 export class BackpackModel {
+  // mysql2 devuelve las columnas DATE como Date a medianoche en hora local; toISOString() las pasaría a UTC
+  // y en husos con horario de verano (p. ej. Canarias) la fecha podría salir un día antes.
+  static dateToString(date) {
+    const pad = (n) => String(n).padStart(2, '0')
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+  }
+
   static eventFromRow(row) {
     if (!row) return null
     const event = {
@@ -61,16 +69,18 @@ export class BackpackModel {
       title: row.title,
       description: row.description,
       date: row.event_date instanceof Date
-        ? row.event_date.toISOString().slice(0, 10)
+        ? BackpackModel.dateToString(row.event_date)
         : row.event_date,
       location: row.location,
+      municipality: row.municipality,
       poster: row.poster,
       category: row.category,
       user_uid: row.user_uid,
       ...(row.label ? { label: row.label } : {}),
       price: row.price === null ? null : Number(row.price),
       ...(row.latitude !== null ? { latitude: Number(row.latitude) } : {}),
-      ...(row.longitude !== null ? { longitude: Number(row.longitude) } : {})
+      ...(row.longitude !== null ? { longitude: Number(row.longitude) } : {}),
+      ...(row.distance_km != null ? { distance_km: Math.round(Number(row.distance_km) * 10) / 10 } : {})
     }
     return Object.fromEntries(
       Object.entries(event).filter(([key, value]) => value !== null || key === 'price')
@@ -114,6 +124,77 @@ export class BackpackModel {
   static async getEvents () {
     const [rows] = await connection.query('SELECT * FROM events;')
     return rows.map(BackpackModel.eventFromRow)
+  }
+
+  // Consulta base con todos los filtros (la usan la búsqueda y la densidad). Añade distance_km si hay lat/lng
+  static buildEventsQuery (filters) {
+    const where = []
+    const params = []
+    const withGeo = filters.lat !== null
+    // Distancia en km (fórmula del gran círculo); es NULL si el evento no tiene coordenadas (p. ej. online)
+    const distance = '(6371 * ACOS(LEAST(1, COS(RADIANS(?)) * COS(RADIANS(latitude)) * COS(RADIANS(longitude) - RADIANS(?)) + SIN(RADIANS(?)) * SIN(RADIANS(latitude)))))'
+    const geoParams = withGeo ? [filters.lat, filters.lng, filters.lat] : []
+
+    if (filters.from) { where.push('event_date >= ?'); params.push(filters.from) }
+    if (filters.to) { where.push('event_date <= ?'); params.push(filters.to) }
+    if (filters.municipalities.length) {
+      where.push(`municipality IN (${filters.municipalities.map(() => '?').join(', ')})`)
+      params.push(...filters.municipalities)
+    }
+    if (filters.categories.length) {
+      where.push(`(${filters.categories.map(() => 'JSON_CONTAINS(category, ?)').join(' OR ')})`)
+      params.push(...filters.categories.map(category => JSON.stringify(category)))
+    }
+    if (filters.free) where.push('price = 0')
+    if (filters.maxPrice !== null) { where.push('price <= ?'); params.push(filters.maxPrice) }
+    if (filters.q) {
+      where.push('(LOCATE(LOWER(?), LOWER(title)) > 0 OR LOCATE(LOWER(?), LOWER(description)) > 0)')
+      params.push(filters.q, filters.q)
+    }
+
+    let sql = `SELECT events.*${withGeo ? `, ${distance} AS distance_km` : ''} FROM events${where.length ? ` WHERE ${where.join(' AND ')}` : ''}`
+    let sqlParams = [...geoParams, ...params]
+    if (filters.radius !== null) {
+      sql = `SELECT * FROM (${sql}) AS located WHERE distance_km <= ?`
+      sqlParams = [...sqlParams, filters.radius]
+    }
+    return { sql, params: sqlParams }
+  }
+
+  // Búsqueda con filtros (fechas, ubicación, radio, municipio, categoría, precio...). Devuelve { items, total }
+  static async searchEvents (filters) {
+    const base = BackpackModel.buildEventsQuery(filters)
+    const orderBy = {
+      date: 'event_date ASC, title ASC',
+      price: 'price ASC, event_date ASC, title ASC',
+      distance: '(distance_km IS NULL) ASC, distance_km ASC, event_date ASC, title ASC'
+    }[filters.sort]
+
+    const [[{ total }]] = await connection.query(`SELECT COUNT(*) AS total FROM (${base.sql}) AS counted;`, base.params)
+    const paging = filters.limit === null ? '' : ' LIMIT ? OFFSET ?'
+    const pagingParams = filters.limit === null ? [] : [filters.limit, filters.offset]
+    const [rows] = await connection.query(`SELECT * FROM (${base.sql}) AS found ORDER BY ${orderBy}${paging};`, [...base.params, ...pagingParams])
+    return { total: Number(total), items: rows.map(BackpackModel.eventFromRow) }
+  }
+
+  // Número de eventos por día (solo días con eventos) con los mismos filtros que la búsqueda
+  static async getEventDensity (filters) {
+    const base = BackpackModel.buildEventsQuery(filters)
+    const [rows] = await connection.query(
+      `SELECT DATE_FORMAT(event_date, '%Y-%m-%d') AS day, COUNT(*) AS total FROM (${base.sql}) AS found GROUP BY DATE_FORMAT(event_date, '%Y-%m-%d') ORDER BY day;`,
+      base.params
+    )
+    return rows.map(row => ({ date: row.day, count: Number(row.total) }))
+  }
+
+  // Número de eventos por municipio (solo municipios con eventos)
+  static async getMunicipalityDensity (filters) {
+    const base = BackpackModel.buildEventsQuery(filters)
+    const [rows] = await connection.query(
+      `SELECT municipality, COUNT(*) AS total FROM (${base.sql}) AS found WHERE municipality IS NOT NULL GROUP BY municipality;`,
+      base.params
+    )
+    return rows.map(row => ({ municipality: row.municipality, count: Number(row.total) }))
   }
 
   static async getSolicitudes () {
@@ -162,14 +243,15 @@ export class BackpackModel {
     const { id } = eventWithId
     await connection.query(
       `INSERT INTO events
-        (id, title, description, event_date, location, poster, category, user_uid, label, price, latitude, longitude)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+        (id, title, description, event_date, location, municipality, poster, category, user_uid, label, price, latitude, longitude)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
       [
         id,
         eventWithId.title ?? null,
         eventWithId.description ?? null,
         eventWithId.date ?? null,
         eventWithId.location ?? null,
+        eventWithId.municipality ?? null,
         eventWithId.poster ?? null,
         JSON.stringify(eventWithId.category ?? []),
         eventWithId.user_uid ?? null,
@@ -182,6 +264,70 @@ export class BackpackModel {
 
     const [rows] = await connection.query('SELECT * FROM events WHERE id = ?;', [id])
     return BackpackModel.eventFromRow(rows[0])
+  }
+
+  static async updateEvent ({ id, user_uid, event }) {
+    const [existing] = await connection.query(
+      'SELECT id FROM events WHERE id = ? AND user_uid = ? LIMIT 1;',
+      [id, user_uid]
+    )
+    if (existing.length === 0) return null
+
+    await connection.query(
+      `UPDATE events
+       SET title = ?, description = ?, event_date = ?, location = ?, municipality = ?, poster = ?,
+           price = ?, latitude = ?, longitude = ?
+       WHERE id = ? AND user_uid = ?;`,
+      [
+        event.title,
+        event.description,
+        event.date,
+        event.location,
+        event.municipality ?? null,
+        event.poster ?? null,
+        event.price ?? 0,
+        event.latitude ?? null,
+        event.longitude ?? null,
+        id,
+        user_uid
+      ]
+    )
+
+    const [rows] = await connection.query(
+      'SELECT * FROM events WHERE id = ? AND user_uid = ?;',
+      [id, user_uid]
+    )
+    return BackpackModel.eventFromRow(rows[0])
+  }
+
+  static async deleteEvent ({ id, user_uid }) {
+    await connection.beginTransaction()
+    try {
+      const [existing] = await connection.query(
+        'SELECT id FROM events WHERE id = ? AND user_uid = ? LIMIT 1;',
+        [id, user_uid]
+      )
+      if (existing.length === 0) {
+        await connection.rollback()
+        return false
+      }
+
+      await connection.query('DELETE FROM user_events WHERE event_id = ?;', [id])
+      const [result] = await connection.query(
+        'DELETE FROM events WHERE id = ? AND user_uid = ?;',
+        [id, user_uid]
+      )
+      if (result.affectedRows === 0) {
+        await connection.rollback()
+        return false
+      }
+
+      await connection.commit()
+      return true
+    } catch (error) {
+      await connection.rollback()
+      throw error
+    }
   }
 
   static async getAllUsers () {

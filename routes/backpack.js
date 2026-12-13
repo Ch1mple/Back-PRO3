@@ -11,8 +11,14 @@ export const createBackpackRouter = ({ backpackModel, userModel }) => {
   backpackRouter.post('/users', backpackController.postUser)
   backpackRouter.get('/users/:user_uid', backpackController.getUserByUserUid) // Nueva ruta para obtener usuario por user_uid
   backpackRouter.get('/events', backpackController.getEvents);
+  backpackRouter.get('/municipalities', backpackController.getMunicipalities)
   backpackRouter.post('/event', backpackController.postEvent);
   backpackRouter.get('/users/search/:username', backpackController.getSeachUserByUsername);
+  // Las rutas fijas deben ir antes de /events/:user_uid
+  backpackRouter.get('/events/density', backpackController.getEventDensity)
+  backpackRouter.get('/events/density/municipalities', backpackController.getMunicipalityDensity)
+  backpackRouter.patch('/events/:id', backpackController.updateEvent)
+  backpackRouter.delete('/events/:id', backpackController.deleteEvent)
   backpackRouter.get('/events/:user_uid', backpackController.getEventsByUserUid)
   backpackRouter.get('/events/id/:id', backpackController.getEventsById)
   backpackRouter.get('/events/search/:title', backpackController.getSearchEventByTitle)

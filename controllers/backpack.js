@@ -1,3 +1,6 @@
+import { defaultPoster } from '../assets.js'
+import { municipalityFromLocation, resolveMunicipality } from '../catalog.js'
+import { parseEventQuery, listMunicipalities, QueryError, requireDateRange, buildDailyDensity, buildMunicipalityDensity } from '../eventQuery.js'
 //import { validateBackpack, validatePartialBackpack } from '../schemas/backpacks.js'
 
 // Controlador para manejar las rutas de nuestra bbdd
@@ -19,9 +22,50 @@ export class BackpackController {
     res.json(searchResults);
   }
 
+  // GET /events: sin parámetros devuelve todos los eventos; con parámetros aplica los filtros
+  // (from, to, lat, lng, radius, municipality, category, free, maxPrice, q, sort, limit, offset)
   getEvents = async (req, res) => {
-    const events = await this.backpackModel.getEvents()
-    res.json(events)
+    try {
+      if (Object.keys(req.query).length === 0) {
+        return res.json(await this.backpackModel.getEvents())
+      }
+      const filters = parseEventQuery(req.query)
+      const { items, total } = await this.backpackModel.searchEvents(filters)
+      res.set('X-Total-Count', String(total))
+      res.set('Access-Control-Expose-Headers', 'X-Total-Count')
+      res.json(items)
+    } catch (error) {
+      res.status(error.status ?? 500).json({ message: error.message })
+    }
+  }
+
+  // GET /events/density: nº de eventos de cada día del rango (from y to obligatorios) con los mismos filtros que /events
+  getEventDensity = async (req, res) => {
+    try {
+      const filters = parseEventQuery(req.query)
+      requireDateRange(filters)
+      const rows = await this.backpackModel.getEventDensity(filters)
+      res.json(buildDailyDensity(rows, filters.from, filters.to))
+    } catch (error) {
+      res.status(error.status ?? 500).json({ message: error.message })
+    }
+  }
+
+  // GET /events/density/municipalities: nº de eventos de cada municipio (order=asc|desc, por defecto asc: menos competencia primero)
+  getMunicipalityDensity = async (req, res) => {
+    try {
+      const filters = parseEventQuery(req.query)
+      const order = String(req.query.order ?? 'asc')
+      if (!['asc', 'desc'].includes(order)) throw new QueryError('order debe ser asc o desc.')
+      const rows = await this.backpackModel.getMunicipalityDensity(filters)
+      res.json(buildMunicipalityDensity(rows, order))
+    } catch (error) {
+      res.status(error.status ?? 500).json({ message: error.message })
+    }
+  }
+
+  getMunicipalities = async (req, res) => {
+    res.json(listMunicipalities())
   }
 
   postEvent = async (req, res) => {
@@ -29,11 +73,63 @@ export class BackpackController {
   if (!event) {
     return res.status(400).json({ message: 'Event is required.' });
   }
+  // Si no se envía imagen, se asigna un póster automático según la categoría
+  if (!event.poster) event.poster = defaultPoster(event.category)
+  // El municipio se deduce de la ubicación (o de las coordenadas) si no se envía
+  const municipality = resolveMunicipality(event.municipality) ?? municipalityFromLocation(event)
+  if (municipality) event.municipality = municipality
+  else delete event.municipality
   try {
     const newEvent = await this.backpackModel.postEvent({ event });
     res.status(201).json(newEvent);
   } catch (error) {
     res.status(500).json({ message: error.message });
+  }
+}
+
+updateEvent = async (req, res) => {
+  const { user_uid, ...event } = req.body ?? {}
+  if (typeof user_uid !== 'string' || !user_uid.trim()) {
+    return res.status(400).json({ message: 'user_uid es obligatorio.' })
+  }
+
+  if (!event.title || !event.description || !event.date || !event.location) {
+    return res.status(400).json({ message: 'Título, descripción, fecha y ubicación son obligatorios.' })
+  }
+
+  const municipality = resolveMunicipality(event.municipality) ?? municipalityFromLocation(event)
+  if (municipality) event.municipality = municipality
+  else delete event.municipality
+  if (!event.poster) event.poster = defaultPoster(event.category)
+
+  try {
+    const updatedEvent = await this.backpackModel.updateEvent({
+      id: req.params.id,
+      user_uid: user_uid.trim(),
+      event
+    })
+    if (!updatedEvent) return res.status(404).json({ message: 'Event not found.' })
+    res.json(updatedEvent)
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+}
+
+deleteEvent = async (req, res) => {
+  const { user_uid } = req.body ?? {}
+  if (typeof user_uid !== 'string' || !user_uid.trim()) {
+    return res.status(400).json({ message: 'user_uid es obligatorio.' })
+  }
+
+  try {
+    const deleted = await this.backpackModel.deleteEvent({
+      id: req.params.id,
+      user_uid: user_uid.trim()
+    })
+    if (!deleted) return res.status(404).json({ message: 'Event not found.' })
+    res.json({ message: 'Event deleted.' })
+  } catch (error) {
+    res.status(500).json({ message: error.message })
   }
 }
 

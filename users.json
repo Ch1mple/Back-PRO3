@@ -22,7 +22,7 @@
     "created_at": "2025-02-18T10:00:00Z"
   },
   {
-    "user_id": 5,
+    "user_id": 6,
     "user_uid": "aB2FNMJV5OOOex6jhLJADZJ6VKJ1",
     "username": "Gran Canaria Turismo",
     "description": "Eventos en Gran Canaria #MuchoPorVivir",
@@ -44,7 +44,7 @@
     "created_at": "2025-02-18T10:00:00Z"
   },
   {
-    "user_id": 6,
+    "user_id": 7,
     "user_uid": "aB2FNMJV5OOOex6jhLJADZJ6VKJ2",
     "username": "LPA Juventud",
     "description": "Oficina dedel Ayuntamiento de Las Palmas de Gran Canaria",
@@ -66,24 +66,864 @@
     "created_at": "2025-02-18T10:00:00Z"
   },
   {
-    "user_id": 7,
+    "user_id": 8,
     "user_uid": "a9e09e42-0117-462b-84d5-1c77ecdb721c",
     "username": "Juegame",
     "type": "normal",
     "created_at": "2026-10-22T15:06:38.358Z"
   },
   {
-    "user_id": 8,
+    "user_id": 9,
     "user_uid": "883b60dd-7724-4026-8587-5eef7fcd9104",
     "username": "cuentaprueba",
     "type": "cancelada",
     "created_at": "2026-10-22T15:06:47.071Z"
   },
   {
-    "user_id": 9,
+    "user_id": 10,
     "user_uid": "f515b08e-6510-41e3-b39a-73fc1c232b43",
     "username": "bbbbb",
     "type": "normal",
     "created_at": "2026-10-22T17:12:59.184Z"
+  },
+  {
+    "user_id": 11,
+    "user_uid": "9Eq6GiGV3OBwRbropdvpKB7D5cVo",
+    "username": "Ayuntamiento de Las Palmas de Gran Canaria",
+    "description": "Concejalía de Cultura y Festejos de Las Palmas de Gran Canaria. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-las-palmas-de-gran-canaria.example",
+      "website": "https://ayto-las-palmas-de-gran-canaria.example"
+    },
+    "img_url": "/backpack/avatars/muni-las-palmas-de-gran-canaria.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 12,
+    "user_uid": "ChHIOKf2kubtkdIDvs4Xu6Cv23bj",
+    "username": "Ayuntamiento de Telde",
+    "description": "Concejalía de Cultura y Festejos de Telde. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-telde.example",
+      "website": "https://ayto-telde.example"
+    },
+    "img_url": "/backpack/avatars/muni-telde.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Telde",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 13,
+    "user_uid": "18hrfOVOstmtlbNB3kTG8RFQwog2",
+    "username": "Ayuntamiento de Santa Lucía de Tirajana",
+    "description": "Concejalía de Cultura y Festejos de Santa Lucía de Tirajana. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-santa-lucia-de-tirajana.example",
+      "website": "https://ayto-santa-lucia-de-tirajana.example"
+    },
+    "img_url": "/backpack/avatars/muni-santa-lucia-de-tirajana.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Santa Lucía de Tirajana",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 14,
+    "user_uid": "wjDsEpGhE7TUF6FlXPiddFAQkkER",
+    "username": "Ayuntamiento de San Bartolomé de Tirajana",
+    "description": "Concejalía de Cultura y Festejos de San Bartolomé de Tirajana. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-san-bartolome-de-tirajana.example",
+      "website": "https://ayto-san-bartolome-de-tirajana.example"
+    },
+    "img_url": "/backpack/avatars/muni-san-bartolome-de-tirajana.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "San Bartolomé de Tirajana",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 15,
+    "user_uid": "Gxk0UNbGMk7hwZHqAFv2Vbfq1FxC",
+    "username": "Ayuntamiento de Mogán",
+    "description": "Concejalía de Cultura y Festejos de Mogán. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-mogan.example",
+      "website": "https://ayto-mogan.example"
+    },
+    "img_url": "/backpack/avatars/muni-mogan.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Mogán",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 16,
+    "user_uid": "ESG6wF6ARerCwP9g3BS4ctnhfRIh",
+    "username": "Ayuntamiento de Agüimes",
+    "description": "Concejalía de Cultura y Festejos de Agüimes. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-aguimes.example",
+      "website": "https://ayto-aguimes.example"
+    },
+    "img_url": "/backpack/avatars/muni-aguimes.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Agüimes",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 17,
+    "user_uid": "tQaue7AP2UmfQfgjF956YaTrm7EJ",
+    "username": "Ayuntamiento de Ingenio",
+    "description": "Concejalía de Cultura y Festejos de Ingenio. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-ingenio.example",
+      "website": "https://ayto-ingenio.example"
+    },
+    "img_url": "/backpack/avatars/muni-ingenio.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Ingenio",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 18,
+    "user_uid": "3gA5YUG4oBys00O8HhNFZZe6cvZ0",
+    "username": "Ayuntamiento de Arucas",
+    "description": "Concejalía de Cultura y Festejos de Arucas. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-arucas.example",
+      "website": "https://ayto-arucas.example"
+    },
+    "img_url": "/backpack/avatars/muni-arucas.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Arucas",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 19,
+    "user_uid": "6oFZ6wJSGSZ0bdKQM4attcv0xWhO",
+    "username": "Ayuntamiento de Firgas",
+    "description": "Concejalía de Cultura y Festejos de Firgas. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-firgas.example",
+      "website": "https://ayto-firgas.example"
+    },
+    "img_url": "/backpack/avatars/muni-firgas.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Firgas",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 20,
+    "user_uid": "FEKmZucdyDSkO7fz5iUaEaepDPoM",
+    "username": "Ayuntamiento de Moya",
+    "description": "Concejalía de Cultura y Festejos de Moya. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-moya.example",
+      "website": "https://ayto-moya.example"
+    },
+    "img_url": "/backpack/avatars/muni-moya.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Moya",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 21,
+    "user_uid": "KzvSsbADRhdGCguYAzmYD3sKpm4B",
+    "username": "Ayuntamiento de Gáldar",
+    "description": "Concejalía de Cultura y Festejos de Gáldar. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-galdar.example",
+      "website": "https://ayto-galdar.example"
+    },
+    "img_url": "/backpack/avatars/muni-galdar.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Gáldar",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 22,
+    "user_uid": "ih8yTrU0i872bkG6noYkaSJl60b6",
+    "username": "Ayuntamiento de Santa María de Guía",
+    "description": "Concejalía de Cultura y Festejos de Santa María de Guía. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-santa-maria-de-guia.example",
+      "website": "https://ayto-santa-maria-de-guia.example"
+    },
+    "img_url": "/backpack/avatars/muni-santa-maria-de-guia.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Santa María de Guía",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 23,
+    "user_uid": "8RPKNmOeH21zEW3e9S1UfWOWRUhv",
+    "username": "Ayuntamiento de Agaete",
+    "description": "Concejalía de Cultura y Festejos de Agaete. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-agaete.example",
+      "website": "https://ayto-agaete.example"
+    },
+    "img_url": "/backpack/avatars/muni-agaete.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Agaete",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 24,
+    "user_uid": "IwSuyKhOdLKalKBLzBaiqB9q4pGx",
+    "username": "Ayuntamiento de La Aldea de San Nicolás",
+    "description": "Concejalía de Cultura y Festejos de La Aldea de San Nicolás. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-la-aldea-de-san-nicolas.example",
+      "website": "https://ayto-la-aldea-de-san-nicolas.example"
+    },
+    "img_url": "/backpack/avatars/muni-la-aldea-de-san-nicolas.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "La Aldea de San Nicolás",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 25,
+    "user_uid": "y0DyQLWfb9kS9om8lepFWe8lQz3K",
+    "username": "Ayuntamiento de Artenara",
+    "description": "Concejalía de Cultura y Festejos de Artenara. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-artenara.example",
+      "website": "https://ayto-artenara.example"
+    },
+    "img_url": "/backpack/avatars/muni-artenara.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Artenara",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 26,
+    "user_uid": "qNMKIGg8J5pCEaJWBtELdl8NpfIb",
+    "username": "Ayuntamiento de Tejeda",
+    "description": "Concejalía de Cultura y Festejos de Tejeda. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-tejeda.example",
+      "website": "https://ayto-tejeda.example"
+    },
+    "img_url": "/backpack/avatars/muni-tejeda.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Tejeda",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 27,
+    "user_uid": "jCjlwrjZP11S5TsP22Jbjbmnr8BF",
+    "username": "Ayuntamiento de Teror",
+    "description": "Concejalía de Cultura y Festejos de Teror. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-teror.example",
+      "website": "https://ayto-teror.example"
+    },
+    "img_url": "/backpack/avatars/muni-teror.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Teror",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 28,
+    "user_uid": "3SVaqdKCkUBLq2rWkPOzGeKTGP6u",
+    "username": "Ayuntamiento de Valleseco",
+    "description": "Concejalía de Cultura y Festejos de Valleseco. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-valleseco.example",
+      "website": "https://ayto-valleseco.example"
+    },
+    "img_url": "/backpack/avatars/muni-valleseco.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Valleseco",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 29,
+    "user_uid": "x2FeKKBHPi9z66V1nfG6Bl0n3dnk",
+    "username": "Ayuntamiento de Valsequillo",
+    "description": "Concejalía de Cultura y Festejos de Valsequillo. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-valsequillo.example",
+      "website": "https://ayto-valsequillo.example"
+    },
+    "img_url": "/backpack/avatars/muni-valsequillo.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Valsequillo",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 30,
+    "user_uid": "TdG0Lz9OALYW84mTECR6ebJohR5h",
+    "username": "Ayuntamiento de Vega de San Mateo",
+    "description": "Concejalía de Cultura y Festejos de Vega de San Mateo. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-vega-de-san-mateo.example",
+      "website": "https://ayto-vega-de-san-mateo.example"
+    },
+    "img_url": "/backpack/avatars/muni-vega-de-san-mateo.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Vega de San Mateo",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 31,
+    "user_uid": "ptA238JYknTwWEQWqTgv1ViFtulJ",
+    "username": "Ayuntamiento de Santa Brígida",
+    "description": "Concejalía de Cultura y Festejos de Santa Brígida. Fiestas, tradiciones y programación cultural del municipio.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ayto-santa-brigida.example",
+      "website": "https://ayto-santa-brigida.example"
+    },
+    "img_url": "/backpack/avatars/muni-santa-brigida.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Santa Brígida",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 32,
+    "user_uid": "fApfEyez0hMznbkOWCNdBIBqaHtH",
+    "username": "Auditorio Alfredo Kraus",
+    "description": "Sala sinfónica y de cámara de Las Palmas de Gran Canaria. Temporada de música, ópera y danza.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@kraus.example",
+      "website": "https://kraus.example"
+    },
+    "img_url": "/backpack/avatars/kraus.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 33,
+    "user_uid": "REhSR3QFpJsuskDYYAZNOIebDwAc",
+    "username": "Teatro Cuyás",
+    "description": "Teatro histórico de Las Palmas de Gran Canaria con programación de teatro, música y danza.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@cuyas.example",
+      "website": "https://cuyas.example"
+    },
+    "img_url": "/backpack/avatars/cuyas.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 34,
+    "user_uid": "9vcxKfqkJ81tx8I1kKESmhpnXeIB",
+    "username": "Teatro Pérez Galdós",
+    "description": "Teatro histórico de Las Palmas de Gran Canaria. Ópera, teatro, danza y conciertos.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@galdos.example",
+      "website": "https://galdos.example"
+    },
+    "img_url": "/backpack/avatars/galdos.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 35,
+    "user_uid": "aoEs2431HM79jzk9SoDgCuZz3nZO",
+    "username": "CAAM – Centro Atlántico de Arte Moderno",
+    "description": "Exposiciones, talleres y actividades de arte contemporáneo en Vegueta.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@caam.example",
+      "website": "https://caam.example"
+    },
+    "img_url": "/backpack/avatars/caam.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 36,
+    "user_uid": "cqy73sLV3EAIvuh8Ru4c8afPgWFf",
+    "username": "Cabildo de Gran Canaria – Cultura",
+    "description": "Programación cultural, patrimonio y naturaleza de la isla de Gran Canaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@cabildo.example",
+      "website": "https://cabildo.example"
+    },
+    "img_url": "/backpack/avatars/cabildo.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 37,
+    "user_uid": "dmKaCkM5lB4mAHNMdGuuVJKNCbzC",
+    "username": "Universidad de Las Palmas de Gran Canaria",
+    "description": "Actividades de divulgación, orientación y cultura universitaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@ulpgc.example",
+      "website": "https://ulpgc.example"
+    },
+    "img_url": "/backpack/avatars/ulpgc.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 38,
+    "user_uid": "KAw0zrusL3MT5hGxbWDCzYKm8GuQ",
+    "username": "Atlántico Sonoro Producciones",
+    "description": "Promotora de conciertos, festivales y música en directo en Gran Canaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@sonoro.example",
+      "website": "https://sonoro.example"
+    },
+    "img_url": "/backpack/avatars/sonoro.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 39,
+    "user_uid": "cvqWzUbAU4nwl1ekqAWjhK66FfQx",
+    "username": "Costa Sur Eventos",
+    "description": "Organización de eventos, sesiones al atardecer y festivales en el sur de Gran Canaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@costasur.example",
+      "website": "https://costasur.example"
+    },
+    "img_url": "/backpack/avatars/costasur.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "San Bartolomé de Tirajana",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 40,
+    "user_uid": "ezxNyaoFok5CNAl9I4ZVFuK1oh4S",
+    "username": "Gran Canaria Outdoor Club",
+    "description": "Rutas de senderismo, observación de fauna y actividades en la naturaleza de la isla.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@outdoor.example",
+      "website": "https://outdoor.example"
+    },
+    "img_url": "/backpack/avatars/outdoor.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 41,
+    "user_uid": "z16m9YNFleM20zUlhPcbBMeWmXFi",
+    "username": "Canarias Trail Series",
+    "description": "Circuito de carreras de montaña y carreras populares en Gran Canaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@trail.example",
+      "website": "https://trail.example"
+    },
+    "img_url": "/backpack/avatars/trail.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Tejeda",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 42,
+    "user_uid": "bNJLp7zra86wRAcONLlEQvd0dFp5",
+    "username": "Sabores de Gran Canaria",
+    "description": "Mercados, rutas gastronómicas y catas de producto local de la isla.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@sabores.example",
+      "website": "https://sabores.example"
+    },
+    "img_url": "/backpack/avatars/sabores.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 43,
+    "user_uid": "83COWHj9NW9ry28lT1mBamRKs1jG",
+    "username": "Asociación de Bodegas del Monte",
+    "description": "Bodegas y viticultores de la comarca del Monte Lentiscal: catas, visitas y vendimias.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@bodegas.example",
+      "website": "https://bodegas.example"
+    },
+    "img_url": "/backpack/avatars/bodegas.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Santa Brígida",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 44,
+    "user_uid": "JWsumpJaCUlCE7zPX1CBEAIrarWw",
+    "username": "Tech Island Canarias",
+    "description": "Comunidad tecnológica de Gran Canaria: meetups, hackathones, talleres y divulgación.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@techisland.example",
+      "website": "https://techisland.example"
+    },
+    "img_url": "/backpack/avatars/techisland.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 45,
+    "user_uid": "iYalK1C6QAMnYF5EnXsqoYPpOAZs",
+    "username": "Asociación Fotográfica Isleña",
+    "description": "Salidas, talleres y exposiciones de fotografía en las islas.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@foto.example",
+      "website": "https://foto.example"
+    },
+    "img_url": "/backpack/avatars/foto.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 46,
+    "user_uid": "g9BlWFXwal3ouP9TAThb2aDktjKo",
+    "username": "Escuela de Surf Las Canteras",
+    "description": "Clases, clinics y competiciones de surf y bodyboard en Gran Canaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@surfsc.example",
+      "website": "https://surfsc.example"
+    },
+    "img_url": "/backpack/avatars/surfsc.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 47,
+    "user_uid": "avaSatmyVfC61tscOCIfFqKRwcfK",
+    "username": "Fundación Cielo Despejado",
+    "description": "Divulgación astronómica y observaciones del cielo nocturno desde las cumbres de la isla.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@cielo.example",
+      "website": "https://cielo.example"
+    },
+    "img_url": "/backpack/avatars/cielo.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Tejeda",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 48,
+    "user_uid": "tPdohEccBcbHUMbRMDb1394wfnzI",
+    "username": "Familias en Ruta Canarias",
+    "description": "Actividades para familias con niños: granjas, talleres y excursiones por la isla.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@familias.example",
+      "website": "https://familias.example"
+    },
+    "img_url": "/backpack/avatars/familias.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 49,
+    "user_uid": "RiaBcxjNdM3g92ebZdxml9Vs8gxC",
+    "username": "Terrero Cultural Canario",
+    "description": "Promoción de la lucha canaria y otros deportes y juegos tradicionales de Canarias.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@lucha.example",
+      "website": "https://lucha.example"
+    },
+    "img_url": "/backpack/avatars/lucha.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Santa Brígida",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 50,
+    "user_uid": "9iNoOBKLeJcpwIK8TjXVec5XJOH5",
+    "username": "Club de Vela Latina Atlántico",
+    "description": "Regatas de vela latina canaria y vela ligera en los puertos de la isla.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@vela.example",
+      "website": "https://vela.example"
+    },
+    "img_url": "/backpack/avatars/vela.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 51,
+    "user_uid": "qbWbSezYM5n2rpF6p19b4begZXO0",
+    "username": "Voluntariado Verde Canarias",
+    "description": "Limpiezas de playas, plantaciones y voluntariado ambiental en Gran Canaria.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@verde.example",
+      "website": "https://verde.example"
+    },
+    "img_url": "/backpack/avatars/verde.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
+  },
+  {
+    "user_id": 52,
+    "user_uid": "jtHbM2AmZxHMdfCVKLlcacRdPMPW",
+    "username": "Círculo de Lectores Isleños",
+    "description": "Clubes de lectura, presentaciones de libros y encuentros con autores canarios.",
+    "type": "normal",
+    "socialLinks": {
+      "email": "contacto@lectura.example",
+      "website": "https://lectura.example"
+    },
+    "img_url": "/backpack/avatars/lectura.jpg",
+    "location": {
+      "country": "España",
+      "region": "Las Palmas",
+      "island": "Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "country_img": "https://flagsapi.com/ES/shiny/64.png"
+    },
+    "created_at": "2026-12-11T09:00:00Z"
   }
 ]

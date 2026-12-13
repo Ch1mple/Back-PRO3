@@ -3,6 +3,7 @@ import { readJSON } from '../../utils.js'
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { searchInMemory, countByDate, countByMunicipality } from '../../eventQuery.js'
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,6 +40,20 @@ export class BackpackModel {
 
   static async getEvents () {
     return events
+  }
+
+  // Búsqueda con filtros (fechas, ubicación, radio, municipio, categoría, precio...)
+  static async searchEvents (filters) {
+    return searchInMemory(events, filters)
+  }
+
+  // Número de eventos por día / por municipio con los mismos filtros que la búsqueda
+  static async getEventDensity (filters) {
+    return countByDate(searchInMemory(events, { ...filters, limit: null, offset: 0 }).items)
+  }
+
+  static async getMunicipalityDensity (filters) {
+    return countByMunicipality(searchInMemory(events, { ...filters, limit: null, offset: 0 }).items)
   }
 
   static async getSolicitudes () {
@@ -96,6 +111,38 @@ export class BackpackModel {
     fs.writeFileSync(eventsPath, JSON.stringify(events, null, 2), 'utf-8');
 
     return eventWithId;
+  }
+
+  static async updateEvent ({ id, user_uid, event }) {
+    const existing = events.find(
+      (item) => String(item.id) === String(id) && item.user_uid === user_uid
+    )
+    if (!existing) return null
+
+    Object.assign(existing, event)
+    const eventsPath = path.join(__dirname, '../../events.json')
+    fs.writeFileSync(eventsPath, JSON.stringify(events, null, 2), 'utf-8')
+    return existing
+  }
+
+  static async deleteEvent ({ id, user_uid }) {
+    const index = events.findIndex(
+      (item) => String(item.id) === String(id) && item.user_uid === user_uid
+    )
+    if (index === -1) return false
+
+    events.splice(index, 1)
+    const remainingUserEvents = users_events.filter(
+      (item) => String(item.event_id) !== String(id)
+    )
+    if (remainingUserEvents.length !== users_events.length) {
+      users_events.splice(0, users_events.length, ...remainingUserEvents)
+      const userEventsPath = path.join(__dirname, '../../user_events.json')
+      fs.writeFileSync(userEventsPath, JSON.stringify(users_events, null, 2), 'utf-8')
+    }
+    const eventsPath = path.join(__dirname, '../../events.json')
+    fs.writeFileSync(eventsPath, JSON.stringify(events, null, 2), 'utf-8')
+    return true
   }
 
   static async getAllUsers () {
