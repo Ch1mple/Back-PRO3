@@ -29,6 +29,9 @@ export const MUNICIPIOS = [
   M('Santa Brígida', 28.0310, -15.5020)
 ]
 export const muni = (name) => MUNICIPIOS.find(m => m.name === name)
+// Los ayuntamientos usan todos el mismo avatar (municipio.jpg); el resto, uno propio
+export const avatarFile = (o) => (o.key.startsWith('muni:') ? 'municipio' : slug(o.key))
+
 export const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
 // ---------- Lugares (V = venue) ----------
@@ -270,4 +273,78 @@ export const POSTERS = {
 export const POSTER_POR_CATEGORIA = {
   Music: 'concert', Sports: 'run', Food: 'tapas', Art: 'palette', Culture: 'theatre', Family: 'kids', Nature: 'hiking',
   Technology: 'tech', Festival: 'festival', Education: 'education', Nightlife: 'cocktail', Tradition: 'fiesta', Business: 'expo'
+}
+
+// Nombre en español de cada póster (se muestra al organizador al elegir uno)
+export const POSTER_NAMES = {
+  basket: 'Baloncesto',
+  belen: 'Belén',
+  bike: 'Ciclismo',
+  birds: 'Aves',
+  bonfire: 'Hoguera',
+  books: 'Libros',
+  business: 'Negocios',
+  carnival: 'Carnaval',
+  ceramics: 'Cerámica',
+  cheese: 'Queso',
+  chef: 'Cocina',
+  chip: 'Informática',
+  choir: 'Coro',
+  christmas: 'Navidad',
+  church: 'Iglesia',
+  cinema: 'Cine',
+  clean: 'Limpieza',
+  cocktail: 'Cócteles',
+  coffee: 'Café',
+  concert: 'Concierto',
+  crafts: 'Artesanía',
+  dance: 'Baile',
+  dj: 'DJ',
+  dolphin: 'Delfines',
+  easter: 'Semana Santa',
+  education: 'Educación',
+  expo: 'Exposición',
+  farm: 'Granja',
+  ferris: 'Noria',
+  festival: 'Festival',
+  fiesta: 'Fiesta',
+  fireworks: 'Fuegos artificiales',
+  folk: 'Folclore',
+  gallery: 'Galería',
+  gaming: 'Videojuegos',
+  garden: 'Jardín',
+  hiking: 'Senderismo',
+  idea: 'Ideas',
+  jazz: 'Jazz',
+  kids: 'Infantil',
+  kings: 'Reyes Magos',
+  languages: 'Idiomas',
+  lucha: 'Lucha canaria',
+  market: 'Mercadillo',
+  museum: 'Museo',
+  openmic: 'Micro abierto',
+  orchestra: 'Orquesta',
+  palette: 'Pintura',
+  pets: 'Mascotas',
+  photo: 'Fotografía',
+  piano: 'Piano',
+  pride: 'Orgullo',
+  run: 'Carrera',
+  sail: 'Vela',
+  science: 'Ciencia',
+  soccer: 'Fútbol',
+  stars: 'Estrellas',
+  streetfood: 'Comida callejera',
+  study: 'Estudio',
+  sunset: 'Atardecer',
+  surf: 'Surf',
+  swim: 'Natación',
+  tapas: 'Tapas',
+  tech: 'Tecnología',
+  tennis: 'Tenis',
+  theatre: 'Teatro',
+  trail: 'Trail',
+  urbanart: 'Arte urbano',
+  wine: 'Vino',
+  yoga: 'Yoga',
 }

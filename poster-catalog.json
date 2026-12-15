@@ -1,0 +1,282 @@
+{
+  "concert": {
+    "name": "Concierto",
+    "category": "Music"
+  },
+  "orchestra": {
+    "name": "Orquesta",
+    "category": "Music"
+  },
+  "jazz": {
+    "name": "Jazz",
+    "category": "Music"
+  },
+  "folk": {
+    "name": "Folclore",
+    "category": "Music"
+  },
+  "choir": {
+    "name": "Coro",
+    "category": "Music"
+  },
+  "piano": {
+    "name": "Piano",
+    "category": "Music"
+  },
+  "openmic": {
+    "name": "Micro abierto",
+    "category": "Music"
+  },
+  "dj": {
+    "name": "DJ",
+    "category": "Nightlife"
+  },
+  "cocktail": {
+    "name": "Cócteles",
+    "category": "Nightlife"
+  },
+  "sunset": {
+    "name": "Atardecer",
+    "category": "Nightlife"
+  },
+  "run": {
+    "name": "Carrera",
+    "category": "Sports"
+  },
+  "trail": {
+    "name": "Trail",
+    "category": "Sports"
+  },
+  "surf": {
+    "name": "Surf",
+    "category": "Sports"
+  },
+  "sail": {
+    "name": "Vela",
+    "category": "Sports"
+  },
+  "bike": {
+    "name": "Ciclismo",
+    "category": "Sports"
+  },
+  "soccer": {
+    "name": "Fútbol",
+    "category": "Sports"
+  },
+  "basket": {
+    "name": "Baloncesto",
+    "category": "Sports"
+  },
+  "swim": {
+    "name": "Natación",
+    "category": "Sports"
+  },
+  "tennis": {
+    "name": "Tenis",
+    "category": "Sports"
+  },
+  "yoga": {
+    "name": "Yoga",
+    "category": "Sports"
+  },
+  "lucha": {
+    "name": "Lucha canaria",
+    "category": "Sports"
+  },
+  "cheese": {
+    "name": "Queso",
+    "category": "Food"
+  },
+  "wine": {
+    "name": "Vino",
+    "category": "Food"
+  },
+  "tapas": {
+    "name": "Tapas",
+    "category": "Food"
+  },
+  "market": {
+    "name": "Mercadillo",
+    "category": "Food"
+  },
+  "chef": {
+    "name": "Cocina",
+    "category": "Food"
+  },
+  "coffee": {
+    "name": "Café",
+    "category": "Food"
+  },
+  "streetfood": {
+    "name": "Comida callejera",
+    "category": "Food"
+  },
+  "gallery": {
+    "name": "Galería",
+    "category": "Art"
+  },
+  "photo": {
+    "name": "Fotografía",
+    "category": "Art"
+  },
+  "ceramics": {
+    "name": "Cerámica",
+    "category": "Art"
+  },
+  "crafts": {
+    "name": "Artesanía",
+    "category": "Art"
+  },
+  "urbanart": {
+    "name": "Arte urbano",
+    "category": "Art"
+  },
+  "palette": {
+    "name": "Pintura",
+    "category": "Art"
+  },
+  "theatre": {
+    "name": "Teatro",
+    "category": "Culture"
+  },
+  "cinema": {
+    "name": "Cine",
+    "category": "Culture"
+  },
+  "books": {
+    "name": "Libros",
+    "category": "Culture"
+  },
+  "dance": {
+    "name": "Baile",
+    "category": "Culture"
+  },
+  "museum": {
+    "name": "Museo",
+    "category": "Culture"
+  },
+  "kids": {
+    "name": "Infantil",
+    "category": "Family"
+  },
+  "ferris": {
+    "name": "Noria",
+    "category": "Family"
+  },
+  "science": {
+    "name": "Ciencia",
+    "category": "Family"
+  },
+  "farm": {
+    "name": "Granja",
+    "category": "Family"
+  },
+  "hiking": {
+    "name": "Senderismo",
+    "category": "Nature"
+  },
+  "stars": {
+    "name": "Estrellas",
+    "category": "Nature"
+  },
+  "dolphin": {
+    "name": "Delfines",
+    "category": "Nature"
+  },
+  "clean": {
+    "name": "Limpieza",
+    "category": "Nature"
+  },
+  "garden": {
+    "name": "Jardín",
+    "category": "Nature"
+  },
+  "birds": {
+    "name": "Aves",
+    "category": "Nature"
+  },
+  "tech": {
+    "name": "Tecnología",
+    "category": "Technology"
+  },
+  "chip": {
+    "name": "Informática",
+    "category": "Technology"
+  },
+  "gaming": {
+    "name": "Videojuegos",
+    "category": "Technology"
+  },
+  "festival": {
+    "name": "Festival",
+    "category": "Festival"
+  },
+  "fireworks": {
+    "name": "Fuegos artificiales",
+    "category": "Festival"
+  },
+  "carnival": {
+    "name": "Carnaval",
+    "category": "Festival"
+  },
+  "christmas": {
+    "name": "Navidad",
+    "category": "Festival"
+  },
+  "kings": {
+    "name": "Reyes Magos",
+    "category": "Festival"
+  },
+  "pride": {
+    "name": "Orgullo",
+    "category": "Festival"
+  },
+  "church": {
+    "name": "Iglesia",
+    "category": "Tradition"
+  },
+  "fiesta": {
+    "name": "Fiesta",
+    "category": "Tradition"
+  },
+  "easter": {
+    "name": "Semana Santa",
+    "category": "Tradition"
+  },
+  "bonfire": {
+    "name": "Hoguera",
+    "category": "Tradition"
+  },
+  "belen": {
+    "name": "Belén",
+    "category": "Tradition"
+  },
+  "education": {
+    "name": "Educación",
+    "category": "Education"
+  },
+  "languages": {
+    "name": "Idiomas",
+    "category": "Education"
+  },
+  "study": {
+    "name": "Estudio",
+    "category": "Education"
+  },
+  "idea": {
+    "name": "Ideas",
+    "category": "Education"
+  },
+  "expo": {
+    "name": "Exposición",
+    "category": "Business"
+  },
+  "business": {
+    "name": "Negocios",
+    "category": "Business"
+  },
+  "pets": {
+    "name": "Mascotas",
+    "category": "Family"
+  }
+}

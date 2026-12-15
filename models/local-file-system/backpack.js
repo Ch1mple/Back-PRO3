@@ -7,6 +7,7 @@ import { searchInMemory, countByDate, countByMunicipality } from '../../eventQue
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const IMAGE_ID_PATTERN = /^(?:avatars|posters)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 
 
@@ -173,6 +174,29 @@ export class BackpackModel {
   static async getUserByUserUid ({ user_uid }) {
     const user = users.find(user => user.user_uid === user_uid)
     return user || null
+  }
+
+  static async saveImage ({ id, data }) {
+    if (!IMAGE_ID_PATTERN.test(id)) throw new Error('Invalid image ID')
+    const uploadsPath = path.join(__dirname, '../../public/uploads')
+    fs.mkdirSync(uploadsPath, { recursive: true })
+    fs.writeFileSync(path.join(uploadsPath, `${id}.jpg`), data)
+  }
+
+  static async getImage ({ id }) {
+    if (!IMAGE_ID_PATTERN.test(id)) return null
+    const imagePath = path.join(__dirname, '../../public/uploads', `${id}.jpg`)
+    if (!fs.existsSync(imagePath)) return null
+    return fs.readFileSync(imagePath)
+  }
+
+  static async updateUser ({ user_uid, fields }) {
+    const user = users.find(user => user.user_uid === user_uid)
+    if (!user) return null
+    Object.assign(user, fields)
+    const usersPath = path.join(__dirname, '../../users.json')
+    fs.writeFileSync(usersPath, JSON.stringify(users, null, 2), 'utf-8')
+    return user
   }
 
   static async getEventsByUserUid ({ user_uid }) {

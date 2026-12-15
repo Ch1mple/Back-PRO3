@@ -14,6 +14,11 @@ export const createBackpackRouter = ({ backpackModel, userModel }) => {
   backpackRouter.get('/users', wrap(backpackController.getAllUsers))
   backpackRouter.post('/users', wrap(backpackController.postUser))
   backpackRouter.get('/users/:user_uid', wrap(backpackController.getUserByUserUid)) // Nueva ruta para obtener usuario por user_uid
+  backpackRouter.patch('/users/:user_uid', wrap(backpackController.updateUser))
+  backpackRouter.get('/images/posters', wrap(backpackController.getPosterGallery))
+  backpackRouter.get('/images/avatars', wrap(backpackController.getAvatarGallery))
+  backpackRouter.post('/images/:kind', wrap(backpackController.uploadImage))
+  backpackRouter.get('/uploads/:file', wrap(backpackController.getUpload))
   backpackRouter.get('/events', wrap(backpackController.getEvents));
   backpackRouter.get('/municipalities', wrap(backpackController.getMunicipalities))
   backpackRouter.post('/event', wrap(backpackController.postEvent));

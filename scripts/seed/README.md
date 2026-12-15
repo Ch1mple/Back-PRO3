@@ -15,8 +15,10 @@ datos y no duplica filas.
 | `bbdd.sql` | Script completo (esquema + datos). Se añade un bloque entre las marcas `SEED DEMO 2026-2027`, que se reemplaza si se vuelve a generar. |
 | `sql/migration_001_municipality.sql` | Para una BBDD **ya creada** con el esquema anterior: añade `events.municipality`, dos índices (fecha y municipio) y rellena el municipio de los eventos existentes. Ejecutar **una sola vez**. |
 | `sql/seed_demo_2026-2027.sql` | Solo los `INSERT IGNORE` nuevos, para una BBDD que ya existe (p. ej. TiDB Cloud). No recrea tablas y se puede ejecutar varias veces. Requiere la migración 001. |
-| `public/posters/*.jpg` | 69 tipos de póster × 2 variantes (800×450). |
-| `public/avatars/*.jpg` | Un avatar por organizador (256×256). |
+| `public/posters/*.jpg` | 70 pósters, uno por tipo (800×450), sin repetidos. |
+| `public/avatars/*.jpg` | Un avatar por organizador (256×256). Los ayuntamientos comparten `municipio.jpg`. |
+| `poster-catalog.json` | Nombre (español) y categoría de cada póster; la API lo usa para la galería. |
+| `sql/migration_002_dedupe_images.sql` | Para una BBDD **ya cargada** con las imágenes antiguas (`-2.jpg`, `muni-*.jpg`): apunta los datos a la imagen única. Ejecutar una vez. |
 
 ## Uso
 
@@ -37,6 +39,8 @@ Si usas un cliente `mysql` de línea de comandos, añade `--default-character-se
   y las convierte en **URL absolutas** al responder (`assets.js` + middleware en `app.js`), así que funcionan igual en local y
   en producción. Si la URL pública no se detecta bien, define la variable de entorno `PUBLIC_URL`.
 - Las URL externas (`https://i.ibb.co/...`) se respetan tal cual: se pueden seguir usando imágenes de imgbb u otro servicio.
+- Cada imagen existe **una sola vez**: la API traduce las rutas antiguas (`concert-2.jpg`, `muni-telde.jpg`) a la imagen única al responder.
+- El organizador elige cartel y avatar entre las galerías `GET /backpack/images/posters` y `/backpack/images/avatars`.
 - Si se crea un evento **sin poster** (`POST /backpack/event`), se asigna uno automático según su categoría.
 - Los iconos de los pósters son de [Material Design Icons](https://pictogrammers.com/library/mdi/) (licencia Apache 2.0).
 

@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { RANGE, MUNICIPIOS, ORGANIZADORES, ORG_EXISTENTES, POSTERS, slug } from './catalog-base.mjs'
+import { RANGE, MUNICIPIOS, ORGANIZADORES, ORG_EXISTENTES, POSTERS, slug, avatarFile } from './catalog-base.mjs'
 import { CONCEPTOS, ANUALES } from './catalog-events.mjs'
 import { MUNICIPALITIES as CATALOGO, municipalityFromLocation } from '../../catalog.js'
 
@@ -98,11 +98,10 @@ const crearEvento = ({ key, date, title, cat, poster, v, org, price, label, desc
     ? CUANDO[k % CUANDO.length]({ dl, at: v.a, mun: v.a.includes(v.mun) ? null : v.mun, time })
     : CUANDO_ONLINE[k % CUANDO_ONLINE.length]({ dl, time })
   const description = `${desc} ${cuando} ${precioTexto(price, insc, k)}`
-  const variante = (hash(id)[0] % 2) + 1
   const ev = {
     id, title, description, date, location: ubicacion(v),
     ...(v.mun ? { municipality: v.mun } : {}),
-    poster: `/backpack/posters/${poster}-${variante}.jpg`,
+    poster: `/backpack/posters/${poster}-1.jpg`,
     category: cat, user_uid: orgUid(org),
     ...(label ? { label } : {}),
     price,
@@ -165,7 +164,7 @@ const nuevosUsuarios = ORGANIZADORES.map((o, i) => {
     description: o.description,
     type: 'normal',
     socialLinks: { email: `contacto@${handle}.example`, website: `https://${handle}.example` },
-    img_url: `/backpack/avatars/${slug(o.key)}.jpg`,
+    img_url: `/backpack/avatars/${avatarFile(o)}.jpg`,
     location: { country: 'España', region: 'Las Palmas', island: 'Gran Canaria', city: o.city, country_img: 'https://flagsapi.com/ES/shiny/64.png' },
     created_at: '2026-12-11 09:00:00'
   }

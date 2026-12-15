@@ -96,7 +96,7 @@
       "email": "contacto@ayto-las-palmas-de-gran-canaria.example",
       "website": "https://ayto-las-palmas-de-gran-canaria.example"
     },
-    "img_url": "/backpack/avatars/muni-las-palmas-de-gran-canaria.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -116,7 +116,7 @@
       "email": "contacto@ayto-telde.example",
       "website": "https://ayto-telde.example"
     },
-    "img_url": "/backpack/avatars/muni-telde.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -136,7 +136,7 @@
       "email": "contacto@ayto-santa-lucia-de-tirajana.example",
       "website": "https://ayto-santa-lucia-de-tirajana.example"
     },
-    "img_url": "/backpack/avatars/muni-santa-lucia-de-tirajana.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -156,7 +156,7 @@
       "email": "contacto@ayto-san-bartolome-de-tirajana.example",
       "website": "https://ayto-san-bartolome-de-tirajana.example"
     },
-    "img_url": "/backpack/avatars/muni-san-bartolome-de-tirajana.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -176,7 +176,7 @@
       "email": "contacto@ayto-mogan.example",
       "website": "https://ayto-mogan.example"
     },
-    "img_url": "/backpack/avatars/muni-mogan.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -196,7 +196,7 @@
       "email": "contacto@ayto-aguimes.example",
       "website": "https://ayto-aguimes.example"
     },
-    "img_url": "/backpack/avatars/muni-aguimes.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -216,7 +216,7 @@
       "email": "contacto@ayto-ingenio.example",
       "website": "https://ayto-ingenio.example"
     },
-    "img_url": "/backpack/avatars/muni-ingenio.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -236,7 +236,7 @@
       "email": "contacto@ayto-arucas.example",
       "website": "https://ayto-arucas.example"
     },
-    "img_url": "/backpack/avatars/muni-arucas.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -256,7 +256,7 @@
       "email": "contacto@ayto-firgas.example",
       "website": "https://ayto-firgas.example"
     },
-    "img_url": "/backpack/avatars/muni-firgas.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -276,7 +276,7 @@
       "email": "contacto@ayto-moya.example",
       "website": "https://ayto-moya.example"
     },
-    "img_url": "/backpack/avatars/muni-moya.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -296,7 +296,7 @@
       "email": "contacto@ayto-galdar.example",
       "website": "https://ayto-galdar.example"
     },
-    "img_url": "/backpack/avatars/muni-galdar.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -316,7 +316,7 @@
       "email": "contacto@ayto-santa-maria-de-guia.example",
       "website": "https://ayto-santa-maria-de-guia.example"
     },
-    "img_url": "/backpack/avatars/muni-santa-maria-de-guia.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -336,7 +336,7 @@
       "email": "contacto@ayto-agaete.example",
       "website": "https://ayto-agaete.example"
     },
-    "img_url": "/backpack/avatars/muni-agaete.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -356,7 +356,7 @@
       "email": "contacto@ayto-la-aldea-de-san-nicolas.example",
       "website": "https://ayto-la-aldea-de-san-nicolas.example"
     },
-    "img_url": "/backpack/avatars/muni-la-aldea-de-san-nicolas.jpg",
+    "img_url": "/backpack/uploads/avatars-71a727b2-3238-4df5-a6e6-ea56c91b2a1a.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -376,7 +376,7 @@
       "email": "contacto@ayto-artenara.example",
       "website": "https://ayto-artenara.example"
     },
-    "img_url": "/backpack/avatars/muni-artenara.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -396,7 +396,7 @@
       "email": "contacto@ayto-tejeda.example",
       "website": "https://ayto-tejeda.example"
     },
-    "img_url": "/backpack/avatars/muni-tejeda.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -416,7 +416,7 @@
       "email": "contacto@ayto-teror.example",
       "website": "https://ayto-teror.example"
     },
-    "img_url": "/backpack/avatars/muni-teror.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -436,7 +436,7 @@
       "email": "contacto@ayto-valleseco.example",
       "website": "https://ayto-valleseco.example"
     },
-    "img_url": "/backpack/avatars/muni-valleseco.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -456,7 +456,7 @@
       "email": "contacto@ayto-valsequillo.example",
       "website": "https://ayto-valsequillo.example"
     },
-    "img_url": "/backpack/avatars/muni-valsequillo.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -476,7 +476,7 @@
       "email": "contacto@ayto-vega-de-san-mateo.example",
       "website": "https://ayto-vega-de-san-mateo.example"
     },
-    "img_url": "/backpack/avatars/muni-vega-de-san-mateo.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -496,7 +496,7 @@
       "email": "contacto@ayto-santa-brigida.example",
       "website": "https://ayto-santa-brigida.example"
     },
-    "img_url": "/backpack/avatars/muni-santa-brigida.jpg",
+    "img_url": "/backpack/avatars/municipio.jpg",
     "location": {
       "country": "España",
       "region": "Las Palmas",

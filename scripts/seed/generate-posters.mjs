@@ -6,7 +6,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { POSTERS, CATEGORIAS, ORGANIZADORES, slug } from './catalog-base.mjs'
+import { POSTERS, POSTER_NAMES, CATEGORIAS, ORGANIZADORES, avatarFile } from './catalog-base.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.resolve(__dirname, '../../public')
@@ -72,9 +72,17 @@ const avatar = (org) => {
 const save = (svg, file, opts) => sharp(Buffer.from(svg)).jpeg({ quality: 82, mozjpeg: true, ...opts }).toFile(file)
 
 let n = 0
-for (const key of Object.keys(POSTERS)) {
-  for (const v of [1, 2]) { await save(poster(key, v), path.join(OUT, 'posters', `${key}-${v}.jpg`)); n++ }
+// Un solo archivo por póster y por avatar: así la galería no tiene imágenes repetidas.
+for (const key of Object.keys(POSTERS)) { await save(poster(key, 1), path.join(OUT, 'posters', `${key}-1.jpg`)); n++ }
+const written = new Set()
+for (const o of ORGANIZADORES) {
+  const file = avatarFile(o) // los ayuntamientos comparten municipio.jpg
+  if (written.has(file)) continue
+  written.add(file)
+  await save(avatar(o), path.join(OUT, 'avatars', `${file}.jpg`)); n++
 }
-for (const o of ORGANIZADORES) { await save(avatar(o), path.join(OUT, 'avatars', `${slug(o.key)}.jpg`)); n++ }
+// Catálogo de pósters (nombre y categoría) que la API ofrece al organizador
+const manifest = Object.fromEntries(Object.entries(POSTERS).map(([key, [, category]]) => [key, { name: POSTER_NAMES[key] ?? key, category }]))
+fs.writeFileSync(path.resolve(__dirname, '../../poster-catalog.json'), JSON.stringify(manifest, null, 2) + '\n')
 const size = (dir) => fs.readdirSync(path.join(OUT, dir)).reduce((a, f) => a + fs.statSync(path.join(OUT, dir, f)).size, 0)
 console.log(`${n} imágenes generadas · pósters ${(size('posters') / 1024).toFixed(0)} KB · avatares ${(size('avatars') / 1024).toFixed(0)} KB`)

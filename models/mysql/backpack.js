@@ -375,6 +375,36 @@ export class BackpackModel {
     return BackpackModel.userFromRow(rows[0])
   }
   
+  // Imágenes subidas: se guardan en la BBDD porque el disco del servidor no es persistente
+  static async ensureImagesTable () {
+    await connection.query(
+      'CREATE TABLE IF NOT EXISTS uploaded_images (id VARCHAR(48) PRIMARY KEY, data MEDIUMBLOB NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);'
+    )
+  }
+
+  static async saveImage ({ id, data }) {
+    await BackpackModel.ensureImagesTable()
+    await connection.query('INSERT INTO uploaded_images (id, data) VALUES (?, ?);', [id, data])
+  }
+
+  static async getImage ({ id }) {
+    await BackpackModel.ensureImagesTable()
+    const [rows] = await connection.query('SELECT data FROM uploaded_images WHERE id = ?;', [id])
+    return rows[0]?.data ?? null
+  }
+
+  // Solo se pueden modificar estas columnas (lista blanca)
+  static async updateUser ({ user_uid, fields }) {
+    const columns = ['username', 'description', 'img_url'].filter((column) => column in fields)
+    if (columns.length) {
+      await connection.query(
+        `UPDATE users SET ${columns.map((column) => `${column} = ?`).join(', ')} WHERE user_uid = ?;`,
+        [...columns.map((column) => fields[column]), user_uid]
+      )
+    }
+    return BackpackModel.getUserByUserUid({ user_uid })
+  }
+
   static async getEventsByUserUid ({ user_uid }) {
     const [rows] = await connection.query(
       'SELECT * FROM events WHERE user_uid = ?;',

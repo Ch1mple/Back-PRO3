@@ -33,6 +33,8 @@ const rejectionLogger = (err, req, res, next) => {
 export const createApp = ({ backpackModel }) => {
   const app = express()
   app.set('trust proxy', true)
+  // Solo la subida de imágenes admite cuerpos grandes (CORS antes, para que el error 413 llegue al front)
+  app.use('/backpack/images', corsMiddleware(), json({ limit: '2mb' }))
   app.use(json())
   app.use(requestLogger)
   app.use(corsMiddleware())

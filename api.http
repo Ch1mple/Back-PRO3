@@ -145,3 +145,19 @@ GET {{baseUrl}}/user_events/aB1FNMJV5OOOex6jhLJADZJ6VKF3
 
 ### Obtener usuarios asociados a un evento por id del evento
 GET {{baseUrl}}/user_events/event_id/dcdd0fad-a94c-4810-8acc-5f108d3b18c3
+
+### Galerías de imágenes (el organizador elige cartel y avatar entre estas)
+GET {{baseUrl}}/images/posters
+
+###
+GET {{baseUrl}}/images/avatars
+
+### Editar el perfil de un organizador (nombre, descripción y avatar de la galería; todos opcionales)
+PATCH {{baseUrl}}/users/aB1FNMJV5OOOex6jhLJADZJ6VKF3
+Content-Type: application/json
+
+{
+  "username": "Infecar",
+  "description": "Ferias y Eventos Gran Canaria",
+  "img_url": "/backpack/avatars/cabildo.jpg"
+}

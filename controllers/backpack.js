@@ -1,9 +1,25 @@
-import { defaultPoster } from '../assets.js'
+import { defaultPoster, listPosters, listAvatars, resolveLocalAsset } from '../assets.js'
+import { randomUUID } from 'node:crypto'
+import { IMAGE_RULES, jpegSize } from '../uploads.js'
 import { municipalityFromLocation, resolveMunicipality } from '../catalog.js'
 import { parseEventQuery, listMunicipalities, QueryError, requireDateRange, buildDailyDensity, buildMunicipalityDensity } from '../eventQuery.js'
 //import { validateBackpack, validatePartialBackpack } from '../schemas/backpacks.js'
 
 // Controlador para manejar las rutas de nuestra bbdd
+
+const badRequest = (message) => Object.assign(new Error(message), { status: 400 })
+
+// Cartel de un evento: una imagen de la galería (se guarda su ruta relativa) o una URL http(s) externa
+const checkPoster = (value) => {
+  if (typeof value !== 'string' || !value.trim()) return null
+  const local = resolveLocalAsset(value)
+  if (local) {
+    if (!local.exists || !/^\/backpack\/(posters\/|uploads\/posters-)/.test(local.path)) throw badRequest('El cartel elegido no existe en la galería.')
+    return local.path
+  }
+  if (/^https?:\/\/\S+$/i.test(value.trim())) return value.trim()
+  throw badRequest('El cartel debe ser una imagen de la galería o una URL http(s).')
+}
 
 export class BackpackController {
   constructor ({ backpackModel }) {
@@ -74,7 +90,11 @@ export class BackpackController {
     return res.status(400).json({ message: 'Event is required.' });
   }
   // Si no se envía imagen, se asigna un póster automático según la categoría
-  if (!event.poster) event.poster = defaultPoster(event.category)
+  try {
+    event.poster = checkPoster(event.poster) ?? defaultPoster(event.category)
+  } catch (error) {
+    return res.status(error.status ?? 500).json({ message: error.message })
+  }
   // El municipio se deduce de la ubicación (o de las coordenadas) si no se envía
   const municipality = resolveMunicipality(event.municipality) ?? municipalityFromLocation(event)
   if (municipality) event.municipality = municipality
@@ -100,7 +120,11 @@ updateEvent = async (req, res) => {
   const municipality = resolveMunicipality(event.municipality) ?? municipalityFromLocation(event)
   if (municipality) event.municipality = municipality
   else delete event.municipality
-  if (!event.poster) event.poster = defaultPoster(event.category)
+  try {
+    event.poster = checkPoster(event.poster) ?? defaultPoster(event.category)
+  } catch (error) {
+    return res.status(error.status ?? 500).json({ message: error.message })
+  }
 
   try {
     const updatedEvent = await this.backpackModel.updateEvent({
@@ -184,6 +208,78 @@ deleteEvent = async (req, res) => {
     }
   }
   
+  // GET /images/posters y /images/avatars: galerías entre las que elige el organizador
+  getPosterGallery = (req, res) => res.json(listPosters())
+  getAvatarGallery = (req, res) => res.json(listAvatars())
+
+  // PATCH /users/:user_uid: el organizador edita su nombre, descripción y avatar (de la galería)
+  updateUser = async (req, res) => {
+    const { user_uid } = req.params
+    const { username, description, img_url } = req.body ?? {}
+    const fields = {}
+
+    try {
+      const current = await this.backpackModel.getUserByUserUid({ user_uid })
+      if (!current) return res.status(404).json({ message: 'User not found' })
+
+      if (username !== undefined) {
+        if (typeof username !== 'string' || !username.trim()) throw badRequest('El nombre es obligatorio.')
+        if (username.trim().length > 50) throw badRequest('El nombre no puede superar los 50 caracteres.')
+        fields.username = username.trim()
+      }
+
+      if (description !== undefined) {
+        if (typeof description !== 'string') throw badRequest('La descripción debe ser texto.')
+        if (description.trim().length > 500) throw badRequest('La descripción no puede superar los 500 caracteres.')
+        fields.description = description.trim()
+      }
+
+      if (img_url !== undefined) {
+        const local = resolveLocalAsset(img_url)
+        if (local) {
+          if (!local.exists || !/^\/backpack\/(avatars\/|uploads\/avatars-)/.test(local.path)) throw badRequest('El avatar elegido no existe en la galería.')
+          fields.img_url = local.path
+        } else if (img_url !== current.img_url) {
+          // Solo se admite una imagen externa si ya era la del usuario (p. ej. los avatares antiguos)
+          throw badRequest('El avatar debe ser una imagen de la galería o una subida por ti.')
+        }
+      }
+
+      if (Object.keys(fields).length === 0) throw badRequest('No hay cambios que guardar.')
+      res.json(await this.backpackModel.updateUser({ user_uid, fields }))
+    } catch (error) {
+      res.status(error.status ?? 500).json({ message: error.message })
+    }
+  }
+
+  // POST /images/:kind  { user_uid, data (JPEG en base64) }
+  uploadImage = async (req, res) => {
+    const { kind } = req.params
+    const rules = IMAGE_RULES[kind]
+    if (!rules) return res.status(404).json({ message: 'Tipo de imagen no válido.' })
+    const { user_uid, data } = req.body ?? {}
+    if (typeof user_uid !== 'string' || !await this.backpackModel.getUserByUserUid({ user_uid })) {
+      return res.status(403).json({ message: 'Usuario no autorizado.' })
+    }
+    if (typeof data !== 'string' || !data) return res.status(400).json({ message: 'Falta la imagen.' })
+    const buffer = Buffer.from(data, 'base64')
+    if (buffer.length > rules.maxBytes) return res.status(413).json({ message: 'La imagen es demasiado grande.' })
+    const size = jpegSize(buffer)
+    if (!size) return res.status(400).json({ message: 'El archivo no es una imagen JPEG válida.' })
+    if (size.width < rules.minWidth || size.height < rules.minHeight || size.width > rules.maxWidth || size.height > rules.maxHeight) {
+      return res.status(400).json({ message: 'Las dimensiones de la imagen no son válidas.' })
+    }
+    const id = `${kind}-${randomUUID()}`
+    await this.backpackModel.saveImage({ id, data: buffer })
+    res.status(201).json({ url: `/backpack/uploads/${id}.jpg` })
+  }
+
+  getUpload = async (req, res) => {
+    const data = await this.backpackModel.getImage({ id: req.params.file.replace(/\.jpg$/, '') })
+    if (!data) return res.status(404).json({ message: 'Imagen no encontrada.' })
+    res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' }).send(data)
+  }
+
   getAllUsers = async (req, res) => {
     const users = await this.backpackModel.getAllUsers()
     res.json(users)
