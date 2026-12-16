@@ -48,5 +48,13 @@
     "contacto": "bbbbbb@vcvcv.sss",
     "fecha_solicitud": "2026-10-22T17:12:47.759Z",
     "estado": "cancelada"
+  },
+  {
+    "id": 7,
+    "nombre": "test1",
+    "descripcion": "aaa",
+    "contacto": "aa@aa.com",
+    "fecha_solicitud": "2026-12-16T11:33:25.676Z",
+    "estado": "aceptada"
   }
 ]

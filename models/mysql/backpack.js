@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import mysql from 'mysql2/promise'
 import { randomUUID } from 'crypto'
+import { expandDays } from '../../eventQuery.js'
 
 const parsePort = (value) => {
   const port = Number(value)
@@ -45,7 +46,7 @@ if (databaseUrl) {
   }
 }
 
-const connection = await mysql.createConnection({
+export const connection = await mysql.createConnection({
   ...connectionConfig,
   // DB_SSL=false permite usar una BBDD local sin TLS (solo para desarrollo)
   ssl: process.env.DB_SSL === 'false' ? undefined : {
@@ -71,6 +72,7 @@ export class BackpackModel {
       date: row.event_date instanceof Date
         ? BackpackModel.dateToString(row.event_date)
         : row.event_date,
+      ...(row.event_end_date ? { endDate: row.event_end_date instanceof Date ? BackpackModel.dateToString(row.event_end_date) : String(row.event_end_date).slice(0, 10) } : {}),
       location: row.location,
       municipality: row.municipality,
       poster: row.poster,
@@ -136,7 +138,7 @@ export class BackpackModel {
     const distance = '(6371 * ACOS(LEAST(1, COS(RADIANS(?)) * COS(RADIANS(latitude)) * COS(RADIANS(longitude) - RADIANS(?)) + SIN(RADIANS(?)) * SIN(RADIANS(latitude)))))'
     const geoParams = withGeo ? [filters.lat, filters.lng, filters.lat] : []
 
-    if (filters.from) { where.push('event_date >= ?'); params.push(filters.from) }
+    if (filters.from) { where.push('COALESCE(event_end_date, event_date) >= ?'); params.push(filters.from) }
     if (filters.to) { where.push('event_date <= ?'); params.push(filters.to) }
     if (filters.municipalities.length) {
       where.push(`municipality IN (${filters.municipalities.map(() => '?').join(', ')})`)
@@ -181,11 +183,14 @@ export class BackpackModel {
   // Número de eventos por día (solo días con eventos) con los mismos filtros que la búsqueda
   static async getEventDensity (filters) {
     const base = BackpackModel.buildEventsQuery(filters)
+    // Un evento de varios días cuenta en cada uno de sus días
     const [rows] = await connection.query(
-      `SELECT DATE_FORMAT(event_date, '%Y-%m-%d') AS day, COUNT(*) AS total FROM (${base.sql}) AS found GROUP BY DATE_FORMAT(event_date, '%Y-%m-%d') ORDER BY day;`,
+      `SELECT DATE_FORMAT(event_date, '%Y-%m-%d') AS day, DATE_FORMAT(event_end_date, '%Y-%m-%d') AS end_day FROM (${base.sql}) AS found;`,
       base.params
     )
-    return rows.map(row => ({ date: row.day, count: Number(row.total) }))
+    const counts = new Map()
+    for (const row of rows) for (const day of expandDays(row.day, row.end_day)) counts.set(day, (counts.get(day) ?? 0) + 1)
+    return [...counts].map(([date, count]) => ({ date, count })).sort((x, y) => x.date.localeCompare(y.date))
   }
 
   // Número de eventos por municipio (solo municipios con eventos)
@@ -244,13 +249,14 @@ export class BackpackModel {
     const { id } = eventWithId
     await connection.query(
       `INSERT INTO events
-        (id, title, description, event_date, location, municipality, poster, category, user_uid, label, price, latitude, longitude)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+        (id, title, description, event_date, event_end_date, location, municipality, poster, category, user_uid, label, price, latitude, longitude)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
       [
         id,
         eventWithId.title ?? null,
         eventWithId.description ?? null,
         eventWithId.date ?? null,
+        eventWithId.endDate ?? null,
         eventWithId.location ?? null,
         eventWithId.municipality ?? null,
         eventWithId.poster ?? null,
@@ -276,13 +282,14 @@ export class BackpackModel {
 
     await connection.query(
       `UPDATE events
-       SET title = ?, description = ?, event_date = ?, location = ?, municipality = ?, poster = ?,
+       SET title = ?, description = ?, event_date = ?, event_end_date = ?, location = ?, municipality = ?, poster = ?,
            price = ?, latitude = ?, longitude = ?
        WHERE id = ? AND user_uid = ?;`,
       [
         event.title,
         event.description,
         event.date,
+        event.endDate ?? null,
         event.location,
         event.municipality ?? null,
         event.poster ?? null,
@@ -332,7 +339,7 @@ export class BackpackModel {
   }
 
   static async getAllUsers () {
-    const [rows] = await connection.query('SELECT * FROM users;')
+    const [rows] = await connection.query("SELECT * FROM users WHERE type NOT IN ('admin', 'suspendida');") // ni el administrador ni las cuentas suspendidas son públicos
     return rows.map(BackpackModel.userFromRow)
   }
 
@@ -446,4 +453,44 @@ export class BackpackModel {
     return rows
   }
 
+  // Acceso por código: el código se guarda en la columna password (nunca sale de la API, ver userFromRow)
+  static async findUserByCode (code) {
+    const [rows] = await connection.query('SELECT * FROM users WHERE password = ? LIMIT 1;', [code])
+    return rows[0] ? BackpackModel.userFromRow(rows[0]) : null
+  }
+
+  // --- Administración de organizadores (borrado lógico: type = 'suspendida') ---
+  static async getOrganizers () {
+    const [rows] = await connection.query("SELECT * FROM users WHERE type <> 'admin' ORDER BY username;")
+    return rows.map(({ password, ...user }) => ({ ...BackpackModel.userFromRow(user), access_code: password }))
+  }
+
+  static async setAdminFields ({ user_uid, fields }) {
+    const columns = ['type', 'password'].filter((column) => column in fields)
+    for (const column of columns) {
+      await connection.query(`UPDATE users SET ${column} = ? WHERE user_uid = ? AND type <> 'admin';`, [fields[column], user_uid])
+    }
+    return BackpackModel.getUserByUserUid({ user_uid })
+  }
+
+  static async getSuspendedUids () {
+    const [rows] = await connection.query("SELECT user_uid FROM users WHERE type = 'suspendida';")
+    return rows.map((row) => row.user_uid)
+  }
+
+  // --- Visitas: una fila por evento y día ---
+  static async addEventView ({ id }) {
+    await connection.query(
+      'INSERT INTO event_views (event_id, view_date, views) VALUES (?, CURDATE(), 1) ON DUPLICATE KEY UPDATE views = views + 1;',
+      [id]
+    )
+  }
+
+  // Visitas por evento de los últimos `days` días (null = todas)
+  static async getEventViews ({ days = null } = {}) {
+    const [rows] = days === null
+      ? await connection.query('SELECT event_id, SUM(views) AS views FROM event_views GROUP BY event_id;')
+      : await connection.query('SELECT event_id, SUM(views) AS views FROM event_views WHERE view_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY event_id;', [days])
+    return Object.fromEntries(rows.map((row) => [row.event_id, Number(row.views)]))
+  }
 }

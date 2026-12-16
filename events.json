@@ -36,7 +36,7 @@
     "id": "3b993a02-c892-419c-870c-11a116f74778",
     "title": "FILCA, Feria de la Innovación Logística de Canarias",
     "description": "FILCA, la Feria de la Innovación Logística de Canarias, una feria que impulsa el futuro de la logística. Canarias, como hub estratégico entre continentes es el escenario perfecto para debatir y desarrollar nuevas soluciones logísticas. FILCA reunirá a los principales actores del sector para crear oportunidades, compartir conocimientos y anticipar el futuro de la cadena de suministro los días 4 Y 5 de febrero de 2026 en Infecar.",
-    "date": "2026-02-05",
+    "date": "2026-02-04",
     "location": "Avenida de La Feria (Infecar), Avenida de La Feria, La Feria del Atlántico, Las Palmas de Gran Canaria, Las Palmas, Canarias, 35019, España",
     "municipality": "Las Palmas de Gran Canaria",
     "poster": "https://i.ibb.co/gMNvBm2V/Banners-Web-Infecar-600x600px-1.png",
@@ -46,13 +46,14 @@
     "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
     "price": 0,
     "latitude": 28.10658,
-    "longitude": -15.44521
+    "longitude": -15.44521,
+    "endDate": "2026-02-05"
   },
   {
     "id": "3b993a02-c892-419c-870c-11a116f74779",
     "title": "DigiON Canarias, Salón de Digitalización Empresarial de Canarias",
     "description": "DigiON Canarias, el Salón de Digitalización Empresarial de Canarias, regresará a Infecar en su cuarta edición los días 19 y 20 de marzo de 2026 Este encuentro profesional y multisectorial tiene como objetivo reunir las últimas soluciones digitales y la innovación tecnológica en un mismo espacio, impulsando así la transformación digital de las empresas canarias.",
-    "date": "2026-02-05",
+    "date": "2026-03-19",
     "location": "Avenida de La Feria (Infecar), Avenida de La Feria, La Feria del Atlántico, Las Palmas de Gran Canaria, Las Palmas, Canarias, 35019, España",
     "municipality": "Las Palmas de Gran Canaria",
     "poster": "https://i.ibb.co/7thHkDxn/INFECARWEB-1600x1600-2.jpg",
@@ -63,7 +64,8 @@
     "label": "hot",
     "price": 0,
     "latitude": 28.10658,
-    "longitude": -15.44521
+    "longitude": -15.44521,
+    "endDate": "2026-03-20"
   },
   {
     "id": "3b993a02-c892-419c-870c-11a116f74781",
@@ -1696,7 +1698,8 @@
     "user_uid": "REhSR3QFpJsuskDYYAZNOIebDwAc",
     "price": 6,
     "latitude": 28.1025,
-    "longitude": -15.414
+    "longitude": -15.414,
+    "endDate": "2027-03-18"
   },
   {
     "id": "75959ad6-91e9-5ba7-99cd-5b1f5f143b9c",
@@ -2197,7 +2200,8 @@
     "user_uid": "3gA5YUG4oBys00O8HhNFZZe6cvZ0",
     "price": 0,
     "latitude": 28.119,
-    "longitude": -15.523
+    "longitude": -15.523,
+    "endDate": "2027-04-15"
   },
   {
     "id": "80a3138d-6d2d-5238-875f-56f0a2b21fcd",
@@ -2297,7 +2301,8 @@
     "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
     "price": 5,
     "latitude": 28.10658,
-    "longitude": -15.44521
+    "longitude": -15.44521,
+    "endDate": "2027-04-17"
   },
   {
     "id": "552fd0be-d998-508c-b9e2-bf02b01a33b7",
@@ -3242,7 +3247,8 @@
     "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
     "price": 4,
     "latitude": 28.10658,
-    "longitude": -15.44521
+    "longitude": -15.44521,
+    "endDate": "2027-06-13"
   },
   {
     "id": "291549c1-f590-56ae-b8cd-2e759aa74986",
@@ -3442,7 +3448,8 @@
     "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
     "price": 0,
     "latitude": 28.10658,
-    "longitude": -15.44521
+    "longitude": -15.44521,
+    "endDate": "2027-06-20"
   },
   {
     "id": "f3faba51-d39a-5c69-8783-78e8f1854de2",
@@ -5123,7 +5130,8 @@
     "user_uid": "ESG6wF6ARerCwP9g3BS4ctnhfRIh",
     "price": 0,
     "latitude": 27.9054,
-    "longitude": -15.4455
+    "longitude": -15.4455,
+    "endDate": "2027-10-14"
   },
   {
     "id": "b636efb9-b626-58ef-8814-543ee6967a72",
@@ -5292,7 +5300,8 @@
     "user_uid": "aB1FNMJV5OOOex6jhLJADZJ6VKF3",
     "price": 7,
     "latitude": 28.10658,
-    "longitude": -15.44521
+    "longitude": -15.44521,
+    "endDate": "2027-10-17"
   },
   {
     "id": "59316201-2f05-50d3-b8d1-b79b4458d354",

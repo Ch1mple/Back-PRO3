@@ -1,8 +1,9 @@
 import { defaultPoster, listPosters, listAvatars, resolveLocalAsset } from '../assets.js'
 import { randomUUID } from 'node:crypto'
+import { sessionOf, endSessions, generateCode, normalizeCode, startSession } from '../auth.js'
 import { IMAGE_RULES, jpegSize } from '../uploads.js'
 import { municipalityFromLocation, resolveMunicipality } from '../catalog.js'
-import { parseEventQuery, listMunicipalities, QueryError, requireDateRange, buildDailyDensity, buildMunicipalityDensity } from '../eventQuery.js'
+import { parseEventQuery, listMunicipalities, QueryError, requireDateRange, buildDailyDensity, buildMunicipalityDensity, normalizeEndDate } from '../eventQuery.js'
 //import { validateBackpack, validatePartialBackpack } from '../schemas/backpacks.js'
 
 // Controlador para manejar las rutas de nuestra bbdd
@@ -40,16 +41,23 @@ export class BackpackController {
 
   // GET /events: sin parámetros devuelve todos los eventos; con parámetros aplica los filtros
   // (from, to, lat, lng, radius, municipality, category, free, maxPrice, q, sort, limit, offset)
+  // Los eventos de organizadores suspendidos no se muestran
+  visibleEvents = async (events) => {
+    const hidden = new Set(await this.backpackModel.getSuspendedUids())
+    return hidden.size ? events.filter((event) => !hidden.has(event.user_uid)) : events
+  }
+
   getEvents = async (req, res) => {
     try {
       if (Object.keys(req.query).length === 0) {
-        return res.json(await this.backpackModel.getEvents())
+        return res.json(await this.visibleEvents(await this.backpackModel.getEvents()))
       }
       const filters = parseEventQuery(req.query)
       const { items, total } = await this.backpackModel.searchEvents(filters)
-      res.set('X-Total-Count', String(total))
+      const visible = await this.visibleEvents(items)
+      res.set('X-Total-Count', String(total - (items.length - visible.length)))
       res.set('Access-Control-Expose-Headers', 'X-Total-Count')
-      res.json(items)
+      res.json(visible)
     } catch (error) {
       res.status(error.status ?? 500).json({ message: error.message })
     }
@@ -95,6 +103,7 @@ export class BackpackController {
   } catch (error) {
     return res.status(error.status ?? 500).json({ message: error.message })
   }
+  try { normalizeEndDate(event) } catch (error) { return res.status(400).json({ message: error.message }) }
   // El municipio se deduce de la ubicación (o de las coordenadas) si no se envía
   const municipality = resolveMunicipality(event.municipality) ?? municipalityFromLocation(event)
   if (municipality) event.municipality = municipality
@@ -117,6 +126,7 @@ updateEvent = async (req, res) => {
     return res.status(400).json({ message: 'Título, descripción, fecha y ubicación son obligatorios.' })
   }
 
+  try { normalizeEndDate(event) } catch (error) { return res.status(400).json({ message: error.message }) }
   const municipality = resolveMunicipality(event.municipality) ?? municipalityFromLocation(event)
   if (municipality) event.municipality = municipality
   else delete event.municipality
@@ -280,6 +290,83 @@ deleteEvent = async (req, res) => {
     res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' }).send(data)
   }
 
+  // POST /auth/login  { code }
+  login = async (req, res) => {
+    const user = await this.backpackModel.findUserByCode(normalizeCode(req.body?.code).match(/.{1,4}/g)?.join('-'))
+    if (!user) return res.status(401).json({ message: 'Código de acceso incorrecto.' })
+    if (user.type === 'suspendida') return res.status(403).json({ message: 'Esta cuenta está suspendida. Contacta con el administrador.' })
+    res.json({ token: startSession(user), user })
+  }
+
+  // GET /auth/me: comprueba que la sesión sigue activa
+  me = async (req, res) => {
+    const user = await this.backpackModel.getUserByUserUid({ user_uid: req.user.sub })
+    if (!user) return res.status(401).json({ message: 'La cuenta ya no existe.' })
+    res.json({ user })
+  }
+
+  // --- Panel de administración: organizadores ---
+  getOrganizers = async (req, res) => res.json(await this.backpackModel.getOrganizers())
+
+  // PATCH /admin/organizers/:user_uid  { suspended: true | false }
+  setOrganizerSuspended = async (req, res) => {
+    const { user_uid } = req.params
+    if (typeof req.body?.suspended !== 'boolean') return res.status(400).json({ message: 'suspended debe ser true o false.' })
+    const user = await this.backpackModel.setAdminFields({ user_uid, fields: { type: req.body.suspended ? 'suspendida' : 'normal' } })
+    if (!user) return res.status(404).json({ message: 'Organizador no encontrado.' })
+    if (req.body.suspended) endSessions(user_uid)
+    res.json(user)
+  }
+
+  // POST /admin/organizers/:user_uid/code: genera un código nuevo (el anterior deja de valer)
+  regenerateOrganizerCode = async (req, res) => {
+    const { user_uid } = req.params
+    const code = generateCode()
+    const user = await this.backpackModel.setAdminFields({ user_uid, fields: { password: code } })
+    if (!user) return res.status(404).json({ message: 'Organizador no encontrado.' })
+    endSessions(user_uid)
+    res.json({ ...user, access_code: code })
+  }
+
+  // POST /events/:id/view: suma una visita (no cuenta al autor ni al administrador; máx. 1 por IP y evento cada 10 min)
+  viewEvent = async (req, res) => {
+    const { id } = req.params
+    const event = await this.backpackModel.getEventsById({ id })
+    if (!event) return res.status(404).json({ message: 'Evento no encontrado.' })
+    const session = sessionOf(req)
+    const key = `${req.ip}|${id}`
+    if (session?.role === 'admin' || session?.sub === event.user_uid || Date.now() - (this.recentViews.get(key) ?? 0) < 10 * 60 * 1000) {
+      return res.status(204).end()
+    }
+    this.recentViews.set(key, Date.now())
+    if (this.recentViews.size > 5000) this.recentViews.clear()
+    await this.backpackModel.addEventView({ id })
+    res.status(204).end()
+  }
+  recentViews = new Map()
+
+  // GET /events/featured?limit=6: destacados automáticos = próximos eventos con más visitas en 30 días.
+  // Si faltan, se completan con los marcados como destacados a mano y con los más cercanos en fecha.
+  getFeaturedEvents = async (req, res) => {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 6, 1), 12)
+    const today = new Date().toISOString().slice(0, 10)
+    const hidden = new Set(await this.backpackModel.getSuspendedUids())
+    const upcoming = (await this.backpackModel.getEvents()).filter((e) => (e.endDate ?? e.date) >= today && !hidden.has(e.user_uid))
+    const views = await this.backpackModel.getEventViews({ days: 30 })
+    const byViews = upcoming.filter((e) => (views[e.id] ?? 0) > 0).sort((a, b) => views[b.id] - views[a.id] || a.date.localeCompare(b.date))
+    const rest = upcoming.filter((e) => !byViews.includes(e)).sort((a, b) => (b.label === 'hot') - (a.label === 'hot') || a.date.localeCompare(b.date))
+    res.json([...byViews, ...rest].slice(0, limit).map((e) => ({ ...e, views: views[e.id] ?? 0 })))
+  }
+
+  // GET /stats/events: visitas de los eventos del organizador con sesión iniciada
+  getMyEventStats = async (req, res) => {
+    const mine = await this.backpackModel.getEventsByUserUid({ user_uid: req.user.sub })
+    const [total, d30, d7] = await Promise.all([null, 30, 7].map((days) => this.backpackModel.getEventViews({ days })))
+    const events = (mine ?? []).map((e) => ({ id: e.id, title: e.title, date: e.date, endDate: e.endDate ?? null, views_total: total[e.id] ?? 0, views_30d: d30[e.id] ?? 0, views_7d: d7[e.id] ?? 0 }))
+      .sort((a, b) => b.views_30d - a.views_30d || b.views_total - a.views_total)
+    res.json({ totals: { views_total: events.reduce((n, e) => n + e.views_total, 0), views_30d: events.reduce((n, e) => n + e.views_30d, 0), views_7d: events.reduce((n, e) => n + e.views_7d, 0) }, events })
+  }
+
   getAllUsers = async (req, res) => {
     const users = await this.backpackModel.getAllUsers()
     res.json(users)
@@ -294,10 +381,11 @@ deleteEvent = async (req, res) => {
     }
 
     try {
+      const access = generateCode()
       const user = await this.backpackModel.postUser({
-        user: { username: nombre.trim() }
+        user: { username: nombre.trim(), password: access }
       })
-      res.status(201).json(user)
+      res.status(201).json({ ...user, access_code: access })
     } catch (error) {
       res.status(500).json({ message: error.message })
     }

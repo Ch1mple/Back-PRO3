@@ -11,7 +11,7 @@
       "email": "john.doe@example.com"
     },
     "img_url": "https://i.ibb.co/v6BqKhmG/infecar.jpg",
-    "password": "hashed_password_1",
+    "password": "D9AE-DCF4-5B4A",
     "location": {
       "country": "España",
       "region": "Las Palmas",
@@ -33,7 +33,7 @@
       "email": "john.doe@example.com"
     },
     "img_url": "https://i.ibb.co/rRygN4Kk/turismogc.jpg",
-    "password": "hashed_password_1",
+    "password": "85C9-F7D6-180F",
     "location": {
       "country": "United States",
       "region": "California",
@@ -55,7 +55,7 @@
       "email": "john.doe@example.com"
     },
     "img_url": "https://i.ibb.co/NgRNg1qD/hq720.jpg",
-    "password": "hashed_password_1",
+    "password": "D059-B9FE-95C6",
     "location": {
       "country": "United States",
       "region": "California",
@@ -70,21 +70,24 @@
     "user_uid": "a9e09e42-0117-462b-84d5-1c77ecdb721c",
     "username": "Juegame",
     "type": "normal",
-    "created_at": "2026-10-22T15:06:38.358Z"
+    "created_at": "2026-10-22T15:06:38.358Z",
+    "password": "48C7-D3DA-C587"
   },
   {
     "user_id": 9,
     "user_uid": "883b60dd-7724-4026-8587-5eef7fcd9104",
     "username": "cuentaprueba",
     "type": "cancelada",
-    "created_at": "2026-10-22T15:06:47.071Z"
+    "created_at": "2026-10-22T15:06:47.071Z",
+    "password": "A1CC-A04F-5500"
   },
   {
     "user_id": 10,
     "user_uid": "f515b08e-6510-41e3-b39a-73fc1c232b43",
     "username": "bbbbb",
     "type": "normal",
-    "created_at": "2026-10-22T17:12:59.184Z"
+    "created_at": "2026-10-22T17:12:59.184Z",
+    "password": "D8C9-8D2A-3E48"
   },
   {
     "user_id": 11,
@@ -104,7 +107,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "0579-1FDF-6C84"
   },
   {
     "user_id": 12,
@@ -124,7 +128,8 @@
       "city": "Telde",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "9C07-9621-9755"
   },
   {
     "user_id": 13,
@@ -144,7 +149,8 @@
       "city": "Santa Lucía de Tirajana",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "E9FF-2DF2-C18B"
   },
   {
     "user_id": 14,
@@ -164,7 +170,8 @@
       "city": "San Bartolomé de Tirajana",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "C294-3720-407C"
   },
   {
     "user_id": 15,
@@ -184,7 +191,8 @@
       "city": "Mogán",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "911A-3200-DB53"
   },
   {
     "user_id": 16,
@@ -204,7 +212,8 @@
       "city": "Agüimes",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "10D9-D30C-A43E"
   },
   {
     "user_id": 17,
@@ -224,7 +233,8 @@
       "city": "Ingenio",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "49E9-81EB-D55A"
   },
   {
     "user_id": 18,
@@ -244,7 +254,8 @@
       "city": "Arucas",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "BC4E-AC26-5934"
   },
   {
     "user_id": 19,
@@ -264,7 +275,8 @@
       "city": "Firgas",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "FDE5-93B3-B15C"
   },
   {
     "user_id": 20,
@@ -284,7 +296,8 @@
       "city": "Moya",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "AD41-DE4B-0242"
   },
   {
     "user_id": 21,
@@ -304,7 +317,8 @@
       "city": "Gáldar",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "FC17-BDB4-F0EA"
   },
   {
     "user_id": 22,
@@ -324,7 +338,8 @@
       "city": "Santa María de Guía",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "2D10-87F9-F77E"
   },
   {
     "user_id": 23,
@@ -344,7 +359,8 @@
       "city": "Agaete",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "7D11-C25C-DEE8"
   },
   {
     "user_id": 24,
@@ -364,7 +380,8 @@
       "city": "La Aldea de San Nicolás",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "66BB-977C-F101"
   },
   {
     "user_id": 25,
@@ -384,7 +401,8 @@
       "city": "Artenara",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "507E-C8CF-4380"
   },
   {
     "user_id": 26,
@@ -404,7 +422,8 @@
       "city": "Tejeda",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "428D-ECFA-F658"
   },
   {
     "user_id": 27,
@@ -424,7 +443,8 @@
       "city": "Teror",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "6929-BB53-103D"
   },
   {
     "user_id": 28,
@@ -444,7 +464,8 @@
       "city": "Valleseco",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "6703-48D6-14A1"
   },
   {
     "user_id": 29,
@@ -464,7 +485,8 @@
       "city": "Valsequillo",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "30E6-A02D-E4B7"
   },
   {
     "user_id": 30,
@@ -484,7 +506,8 @@
       "city": "Vega de San Mateo",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "2451-501F-324D"
   },
   {
     "user_id": 31,
@@ -504,7 +527,8 @@
       "city": "Santa Brígida",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "E09B-0071-1549"
   },
   {
     "user_id": 32,
@@ -524,7 +548,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "A2F0-8562-56FB"
   },
   {
     "user_id": 33,
@@ -544,7 +569,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "486D-6C87-34CB"
   },
   {
     "user_id": 34,
@@ -564,7 +590,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "2961-3ADB-DB54"
   },
   {
     "user_id": 35,
@@ -584,7 +611,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "03F4-7FE1-F943"
   },
   {
     "user_id": 36,
@@ -604,7 +632,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "CAA7-ECED-7335"
   },
   {
     "user_id": 37,
@@ -624,7 +653,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "6666-B97F-73DB"
   },
   {
     "user_id": 38,
@@ -644,7 +674,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "3794-014F-A57A"
   },
   {
     "user_id": 39,
@@ -664,7 +695,8 @@
       "city": "San Bartolomé de Tirajana",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "0AD9-85F8-F4C9"
   },
   {
     "user_id": 40,
@@ -684,7 +716,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "12A2-0CD7-7019"
   },
   {
     "user_id": 41,
@@ -704,7 +737,8 @@
       "city": "Tejeda",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "1158-4451-CB40"
   },
   {
     "user_id": 42,
@@ -724,7 +758,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "9BC0-F1C4-05D1"
   },
   {
     "user_id": 43,
@@ -744,7 +779,8 @@
       "city": "Santa Brígida",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "3AEB-24BF-2836"
   },
   {
     "user_id": 44,
@@ -764,7 +800,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "F66E-DBC1-D753"
   },
   {
     "user_id": 45,
@@ -784,7 +821,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "F12C-4A14-C810"
   },
   {
     "user_id": 46,
@@ -804,7 +842,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "48F5-C404-8785"
   },
   {
     "user_id": 47,
@@ -824,7 +863,8 @@
       "city": "Tejeda",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "5ACF-AEC8-E070"
   },
   {
     "user_id": 48,
@@ -844,7 +884,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "BA6F-CC54-34D0"
   },
   {
     "user_id": 49,
@@ -864,7 +905,8 @@
       "city": "Santa Brígida",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "699E-E91F-CB79"
   },
   {
     "user_id": 50,
@@ -884,7 +926,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "2111-619A-3C7C"
   },
   {
     "user_id": 51,
@@ -904,7 +947,8 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "4C67-B95E-3C22"
   },
   {
     "user_id": 52,
@@ -924,6 +968,50 @@
       "city": "Las Palmas de Gran Canaria",
       "country_img": "https://flagsapi.com/ES/shiny/64.png"
     },
-    "created_at": "2026-12-11T09:00:00Z"
+    "created_at": "2026-12-11T09:00:00Z",
+    "password": "B780-CA3A-31B5"
+  },
+  {
+    "user_id": 53,
+    "user_uid": "admin",
+    "username": "admin",
+    "description": "Administrador",
+    "type": "admin",
+    "password": "9A54-A2B6-CA98",
+    "created_at": "2026-12-16T00:00:00Z"
+  },
+  {
+    "user_id": 54,
+    "user_uid": "ecdc71c9-ef1f-4618-84de-a5f4d9c8a3bc",
+    "username": "test1",
+    "password": "086B-0104-6387",
+    "type": "normal",
+    "created_at": "2026-12-16T11:33:40.837Z",
+    "description": "",
+    "img_url": "/backpack/avatars/bodegas.jpg"
+  },
+  {
+    "user_id": 55,
+    "user_uid": "bcdba3dc-7b20-4d75-adec-85b5c9b3287c",
+    "username": "test1",
+    "password": "5A20-1E25-3354",
+    "type": "normal",
+    "created_at": "2026-12-16T11:38:11.863Z"
+  },
+  {
+    "user_id": 56,
+    "user_uid": "46a871e4-cfc0-4433-8b22-d81be22a4d16",
+    "username": "test1",
+    "password": "693C-F935-6513",
+    "type": "normal",
+    "created_at": "2026-12-16T14:03:59.102Z"
+  },
+  {
+    "user_id": 57,
+    "user_uid": "7d8efd92-a578-4afd-becc-77d017dc9e1b",
+    "username": "test1",
+    "password": "D8F0-88B8-73D8",
+    "type": "normal",
+    "created_at": "2026-12-16T20:32:46.547Z"
   }
 ]

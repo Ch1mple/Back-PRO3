@@ -45,4 +45,5 @@ Thumbs.db
 # Build directories
 dist/
 build/
-out/
+out/sessions.json
+event_views.json

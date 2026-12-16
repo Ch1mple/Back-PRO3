@@ -11,7 +11,18 @@ const IMAGE_ID_PATTERN = /^(?:avatars|posters)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{
 
 
 
+// Visitas: { idEvento: { 'AAAA-MM-DD': n } }. Se lee con fs (no con require) para que node --watch no reinicie en cada visita.
+const VIEWS_FILE = path.join(__dirname, '../../event_views.json')
+const views = (() => { try { return JSON.parse(fs.readFileSync(VIEWS_FILE, 'utf-8')) } catch { return {} } })()
+let saveTimer = null
+const saveViews = () => {
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => fs.writeFile(VIEWS_FILE, JSON.stringify(views), () => {}), 2000)
+}
+
 const users = readJSON('./users.json')
+// Los códigos de acceso están en el campo password de users.json y no se envían nunca al front
+const publicUser = (user) => { if (!user) return null; const { password, ...rest } = user; return rest }
 const events = readJSON('./events.json')
 const user_links = readJSON('./user_links.json')
 const users_events = readJSON('./user_events.json')
@@ -121,6 +132,7 @@ export class BackpackModel {
     if (!existing) return null
 
     Object.assign(existing, event)
+    if (!existing.endDate) delete existing.endDate // evento de un solo día
     const eventsPath = path.join(__dirname, '../../events.json')
     fs.writeFileSync(eventsPath, JSON.stringify(events, null, 2), 'utf-8')
     return existing
@@ -147,7 +159,7 @@ export class BackpackModel {
   }
 
   static async getAllUsers () {
-    return users
+    return users.filter(user => !['admin', 'suspendida'].includes(user.type)).map(publicUser)
   }
 
   static async postUser ({ user }) {
@@ -168,12 +180,36 @@ export class BackpackModel {
     const usersPath = path.join(__dirname, '../../users.json')
     fs.writeFileSync(usersPath, JSON.stringify(users, null, 2), 'utf-8')
 
-    return newUser
+    return publicUser(newUser)
+  }
+
+  // --- Administración de organizadores (borrado lógico: type = 'suspendida') ---
+  static async getOrganizers () {
+    return users
+      .filter(user => user.type !== 'admin')
+      .map(({ password, ...user }) => ({ ...user, access_code: password }))
+      .sort((a, b) => a.username.localeCompare(b.username))
+  }
+
+  static async setAdminFields ({ user_uid, fields }) {
+    const user = users.find(user => user.user_uid === user_uid && user.type !== 'admin')
+    if (!user) return null
+    for (const column of ['type', 'password']) if (column in fields) user[column] = fields[column]
+    fs.writeFileSync(path.join(__dirname, '../../users.json'), JSON.stringify(users, null, 2), 'utf-8')
+    return publicUser(user)
+  }
+
+  static async getSuspendedUids () {
+    return users.filter(user => user.type === 'suspendida').map(user => user.user_uid)
+  }
+
+  static async findUserByCode (code) {
+    return publicUser(users.find(user => user.password === code))
   }
 
   static async getUserByUserUid ({ user_uid }) {
     const user = users.find(user => user.user_uid === user_uid)
-    return user || null
+    return publicUser(user)
   }
 
   static async saveImage ({ id, data }) {
@@ -229,6 +265,19 @@ export class BackpackModel {
     return user_event || null
   }
 
+  // --- Visitas ---
+  static async addEventView ({ id }) {
+    const today = new Date().toISOString().slice(0, 10)
+    views[id] ??= {}
+    views[id][today] = (views[id][today] ?? 0) + 1
+    saveViews()
+  }
 
-
+  static async getEventViews ({ days = null } = {}) {
+    const since = days === null ? '' : new Date(Date.now() - days * 86400000).toISOString().slice(0, 10)
+    return Object.fromEntries(Object.entries(views).map(([id, byDay]) => [
+      id,
+      Object.entries(byDay).filter(([day]) => day >= since).reduce((sum, [, n]) => sum + n, 0)
+    ]))
+  }
 }

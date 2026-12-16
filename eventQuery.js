@@ -81,7 +81,7 @@ export const searchInMemory = (events, filters) => {
   const withGeo = filters.lat !== null
   const found = []
   for (const event of events) {
-    if (filters.from && event.date < filters.from) continue
+    if (filters.from && (event.endDate ?? event.date) < filters.from) continue // un evento de varios días cuenta si algún día cae en el rango
     if (filters.to && event.date > filters.to) continue
     if (filters.municipalities.length && !filters.municipalities.includes(event.municipality)) continue
     if (filters.categories.length && !filters.categories.some(category => (event.category ?? []).includes(category))) continue
@@ -144,9 +144,28 @@ export const buildMunicipalityDensity = (rows, order = 'asc') => {
 }
 
 // Agrupaciones sobre eventos ya filtrados (modelo local)
+// Valida la fecha de fin opcional de un evento y la normaliza (null si no hay o es el mismo día)
+export const normalizeEndDate = (event) => {
+  const raw = event.endDate
+  if (raw === undefined || raw === null || raw === '') { event.endDate = null; return }
+  const text = String(raw).slice(0, 10)
+  const start = String(event.date ?? '').slice(0, 10)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text) || Number.isNaN(Date.parse(`${text}T00:00:00Z`))) throw new QueryError('endDate debe ser una fecha válida con formato AAAA-MM-DD.')
+  if (text < start) throw new QueryError('endDate no puede ser anterior a la fecha de inicio.')
+  if ((Date.parse(`${text}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / DAY_MS > 366) throw new QueryError('Un evento no puede durar más de un año.')
+  event.endDate = text === start ? null : text
+}
+
+// Cada evento cuenta en todos los días que dura
+export const expandDays = (date, endDate) => {
+  const days = []
+  for (let time = Date.parse(`${date}T00:00:00Z`); time <= Date.parse(`${endDate ?? date}T00:00:00Z`); time += DAY_MS) days.push(new Date(time).toISOString().slice(0, 10))
+  return days
+}
+
 export const countByDate = (events) => {
   const counts = new Map()
-  for (const event of events) counts.set(event.date, (counts.get(event.date) ?? 0) + 1)
+  for (const event of events) for (const day of expandDays(event.date, event.endDate)) counts.set(day, (counts.get(day) ?? 0) + 1)
   return [...counts].map(([date, count]) => ({ date, count })).sort((a, b) => a.date.localeCompare(b.date))
 }
 export const countByMunicipality = (events) => {
